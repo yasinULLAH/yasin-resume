@@ -182,7 +182,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "133bdc2ad513ee24221930b0c8f71e76"
+        "revision": "fce1ee8654e4f76b4c435753aafe5c01"
     },
     {
         "url": "index3.html",
@@ -246,7 +246,7 @@ if (workbox) {
     },
     {
         "url": "manifest.json",
-        "revision": "459d31a1e1f70aced024e8174ce3f342"
+        "revision": "82b320896b2c14074a51b680c1873c47"
     },
     {
         "url": "muhammad(pbuh).html",

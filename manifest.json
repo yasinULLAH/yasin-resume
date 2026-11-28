@@ -1,11 +1,12 @@
 {
-  "name": "Yasin Ullah \u2014 CV & Portfolio",
-  "short_name": "Yasin Ullah \u2014 CV & Portfolio",
-  "description": "A description of the web application.",
-  "start_url": "Copy (2) of index.html",
+  "name": "Yasin Ullah — CV & Portfolio",
+  "short_name": "Yasin Ullah",
+  "description": "Web developer and IT professional based in Bannu, Khyber Pakhtunkhwa. CV, experience, education and portfolio formats.",
+  "start_url": "index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#007bff",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f766e",
   "orientation": "portrait-primary",
   "icons": [
     {

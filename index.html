@@ -1,559 +1,2290 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-<meta content="Yasin Ullah" name="title"/>
-<meta content="Yasin Ullah" name="description"/>
-<meta content="Yasin,Web Developer, Designing, Sofware Developer, Computer Engineer, Domel, Bannu, KPK, Data Entry Operator, KGN, GTVC, NADRA, BISP, Township, Binazir income support program" name="keywords"/>
-<meta content="index, follow" name="robots"/>
-<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
-<meta content="English" name="language"/>
-<meta content="Yasin Ullah" name="author"/>
-<script src="jquery.js"></script>
-<script src="jquery-ui.js"></script>
-<link href="Yasin.ico" rel="icon" type="image/x-icon"/>
-<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8">
+<title>Yasin Ullah — Web Developer &amp; IT Professional</title>
+<meta name="description" content="Yasin Ullah — web developer, software engineer and data operations professional based in Bannu, Khyber Pakhtunkhwa. Explore experience, education, skills and download the CV.">
+<meta name="author" content="Yasin Ullah">
+<meta name="keywords" content="Yasin Ullah, Web Developer, Software Developer, Computer Engineer, Data Entry Operator, PHP, JavaScript, MySQL, Bannu, KPK, Pakistan, CV, Resume, Portfolio">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="light dark">
 <script>
-		window.onload = function () {
-			setTimeout(function () {
-				document.getElementsByTagName("div").style.display = "none";
-			}, 2200)
-		}
-	</script>
-<title>Yasin Ullah</title>
-<style type="text/css">
-		audio {
-			display: none;
-		}
+  try {
+    document.querySelector('meta[name="color-scheme"]').content =
+      localStorage.getItem("yu-theme") || "light dark";
+  } catch (e) {}
+</script>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080d14">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Yasin Ullah — Web Developer &amp; IT Professional">
+<meta property="og:description" content="Web developer and data operations professional based in Bannu, Khyber Pakhtunkhwa. View experience, education, skills and download the CV.">
+<meta property="og:image" content="og_banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="Yasin.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+/* ==========================================================================
+   1. Design tokens
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
 
-		#isttbl,
-		#isttbl tr,
-		#isttbl td,
-		#isttbl th {
-			border: none !important;
-		}
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 
-		td#imghd img {
-			box-shadow: -4px 12px 6px black;
-		}
+  --bg: #f4f6f9;
+  --bg: light-dark(#f4f6f9, #080d14);
+  --surface: #ffffff;
+  --surface: light-dark(#ffffff, #0e1622);
+  --surface-2: #f7f9fc;
+  --surface-2: light-dark(#f7f9fc, #131d2b);
+  --ink: #0b1524;
+  --ink: light-dark(#0b1524, #e9eef6);
+  --muted: #5a6779;
+  --muted: light-dark(#5a6779, #9aa8ba);
+  --line: #e3e8f0;
+  --line: light-dark(#e3e8f0, #1e2a3a);
+  --accent: #0f766e;
+  --accent: light-dark(#0f766e, #2dd4bf);
+  --accent-strong: #0b5f59;
+  --accent-strong: light-dark(#0b5f59, #5eead4);
+  --accent-soft: #e6f4f1;
+  --accent-soft: light-dark(#e6f4f1, #0e2b29);
+  --on-accent: #ffffff;
+  --on-accent: light-dark(#ffffff, #03211f);
 
-		td#headname {
-			box-shadow: 11px 2px 9px, 5px 9px 6px black;
-			border-bottom: none;
-		}
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 14px 34px -18px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 30px 70px -30px rgb(0 0 0 / 0.45);
 
-		td#imghd {
-			box-shadow: -11px 2px 9px;
-			border-bottom: none;
-		}
+  --radius: 1.15rem;
+  --radius-sm: 0.7rem;
+  --wrap: 71rem;
+  --header-h: 4.25rem;
+}
 
-		td#headtxt {
-			box-shadow: 0px 8px 9px;
-			border-bottom: none;
-			font-size: 163%;
-		}
+/* Let the explicit light/dark override in the <meta> win over the base. */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 
-		.color_bg {
-			text-align: center;
-			background-color: #bcb9eb;
-			padding-top: 8px;
-			padding-bottom: 8px;
-			cursor: pointer;
-		}
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
 
-		.color_bg:after {
-			content: " \21D1";
-			margin-left: 5%;
-			font-family: 'FontAwesome';
-			color: red;
-		}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-block-start: 6.5rem;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
 
-		.trans:after {
-			content: " \21D3";
-		}
+body {
+  margin: 0;
+  min-block-size: 100svb;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
 
-		#expnser,
-		#brtinf {
-			font-weight: bold;
-			color: red;
-		}
+img { display: block; max-inline-size: 100%; block-size: auto; }
 
-		@media only screen and (max-width: 600px) {
-			td#headname {
-				box-shadow: 0px 8px 5px black !important;
-			}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 
-			td#headname img {
-				border-right: 1px solid white !important;
-				padding-right: 3px !important;
-				padding-bottom: 3px;
-				border-bottom: 1px solid white !important;
-				width: 35px !important;
-				height: 35px !important;
-				border-bottom-right-radius: 12px;
-			}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 1.2rem; font-weight: 650; }
+h3 { font-size: 0.98rem; font-weight: 650; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
 
-			td#headtxt {
-				font-size: 13px !important;
-			}
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-strong); }
 
-			.mbh {
-				display: none !important;
-			}
+button { font: inherit; color: inherit; }
 
-			td#headname {
-				background-image: url(Yasin2.png);
-				background-size: cover;
-				background-position-x: -16px;
-				color: white;
-			}
+::selection { background: var(--accent); color: var(--on-accent); }
 
-			table#admc {
-				width: 99% !important;
-				margin-left: auto;
-				margin-right: auto;
-			}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
 
-			table#isttbl {
-				width: 98% !important;
-				margin-left: auto;
-				margin-right: auto;
-			}
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
-			#imghd {
-				display: none;
-			}
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus-visible { transform: none; color: var(--on-accent); }
 
-			.blk {
-				display: block !important;
-				margin-bottom: 12px !important;
-			}
+.wrap {
+  inline-size: 100%;
+  max-inline-size: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 4vw, 2rem);
+}
 
-			.blk::before {
-				content: "" !important;
-			}
+.icon {
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-			.padding-lef {
-				padding-top: 12px !important;
-			}
+.sprite { position: absolute; overflow: hidden; }
 
-			th {
-				font-size: medium !important;
-			}
+.muted { color: var(--muted); }
 
-			#isttbl {
-				width: 100% !important;
-				text-align: center;
-			}
-		}
+/* ==========================================================================
+   3. Buttons, chips, links
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
 
-		table,
-		td,
-		tr,
-		th {
-			border: 2px solid black;
-			text-align: center;
-			vertical-align: middle;
-			border-collapse: collapse;
-		}
+.btn:active { transform: translateY(1px); }
 
-		th {
-			font-size: larger;
-		}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.btn-primary:hover {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  transform: translateY(-1px);
+}
 
-		.blk {
-			display: inline-block;
-			padding-right: 35px;
-		}
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
 
-		.blk::before {
-			content: ": ";
-		}
+.btn-block { inline-size: 100%; }
 
-		#headtxt {
-			font-size: larger;
-		}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.icon-btn .icon { inline-size: 1.1rem; block-size: 1.1rem; }
+.icon-btn .icon-sun { display: none; }
+.icon-btn.is-dark .icon-sun { display: block; }
+.icon-btn.is-dark .icon-moon { display: none; }
 
-		.color_bg {
-			text-decoration: underline;
-			background-color: #09C;
-			text-align: center;
-			padding-top: 8px;
-			padding-bottom: 8px;
-		}
+/* ==========================================================================
+   4. Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-block-end: 1px solid var(--line);
+}
 
-		.padding-lef {
-			padding-left: 15px;
-			font-size: 19px;
-		}
+.header-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  min-block-size: var(--header-h);
+  padding-block: 0.55rem;
+}
 
-		td#headname img {
-			border-right: 1px solid black;
-			padding-right: 4px;
-			border-bottom: 1px solid;
-			width: 35px;
-			height: 35px;
-			box-shadow: -9px 0px 6px black;
-			transition: all 1s;
-		}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  text-decoration: none;
+  margin-inline-end: auto;
+}
 
-		td#headname img:hover {
-			transform: rotatez(360deg)
-		}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--on-accent);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-sm);
+}
 
-		.hidden {
-			display: inline;
-		}
+.brand-text { display: grid; line-height: 1.15; }
+.brand-name { font-size: 0.92rem; font-weight: 650; letter-spacing: -0.01em; }
+.brand-role { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.04em; }
 
-		h2#myname {
-			font-size: 224%;
-			text-align: left;
-			margin-bottom: 6px;
-		}
+.site-nav { order: 3; flex: 1 1 100%; min-inline-size: 0; }
 
-		.cv-links {
-			margin-top: 30px;
-			padding: 15px;
-			background-color: #f8f9fa;
-			border-radius: 8px;
-			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-		}
+.nav-list {
+  display: flex;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0 0 0.15rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-list::-webkit-scrollbar { display: none; }
 
-		.cv-links h3 {
-			color: #333;
-			margin-bottom: 15px;
-			text-align: center;
-			font-size: 1.5em;
-		}
+.nav-list a {
+  display: inline-block;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.nav-list a:hover { color: var(--ink); background: var(--surface-2); }
+.nav-list a[aria-current="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
 
-		.cv-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-			gap: 15px;
-			margin-top: 10px;
-		}
+.header-actions { display: flex; align-items: center; gap: 0.5rem; }
+.header-actions .btn { padding: 0.55rem 0.9rem; font-size: 0.82rem; }
 
-		.cv-link {
-			display: block;
-			padding: 12px;
-			background-color: #0099cc;
-			color: white;
-			text-align: center;
-			border-radius: 5px;
-			text-decoration: none;
-			font-weight: bold;
-			transition: background-color 0.3s, transform 0.2s;
-		}
+/* ==========================================================================
+   5. Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-block-end: 1px solid var(--line);
+  background: var(--bg);
+  background:
+    radial-gradient(52rem 28rem at 88% -12%, var(--accent-soft), transparent 68%),
+    radial-gradient(38rem 24rem at 2% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
+}
 
-		.cv-link:hover {
-			background-color: #0077aa;
-			transform: translateY(-3px);
-			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-		}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(2.4rem, 6vw, 4.5rem);
+}
 
-		@media only screen and (max-width: 600px) {
-			.cv-grid {
-				grid-template-columns: 1fr;
-			}
-		}
-	</style>
-<link href="manifest.json" rel="manifest"/>
+.hero-copy { display: grid; gap: 1rem; justify-items: start; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.eyebrow .icon { color: var(--accent); }
+
+.hero h1 {
+  font-size: clamp(2.6rem, 1.55rem + 4.2vw, 4.4rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  margin-block: 0.1rem 0;
+}
+.hero h1 .accent-dot { color: var(--accent); }
+
+.hero-role {
+  margin: 0;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+.hero-role span { color: var(--accent); padding-inline: 0.15rem; }
+
+.hero-lede {
+  max-inline-size: 44ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.contact-chip:hover { border-color: var(--accent); color: var(--accent); }
+.contact-chip .icon { color: var(--accent); }
+.contact-link { color: inherit; text-decoration: none; }
+.contact-link:hover { color: var(--accent); }
+
+.copy-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  margin-inline-start: 0.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.copy-btn:hover { background: var(--accent); color: var(--on-accent); }
+.copy-btn .icon { inline-size: 0.85rem; block-size: 0.85rem; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block-start: 0.35rem; }
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease,
+    background-color 0.18s ease, transform 0.18s ease;
+}
+.social:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+.social .icon { inline-size: 1.15rem; block-size: 1.15rem; }
+
+/* Portrait */
+.hero-media { display: flex; justify-content: center; }
+
+.portrait {
+  position: relative;
+  inline-size: min(100%, 20rem);
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border-radius: 1.6rem;
+  background: linear-gradient(140deg, var(--accent), transparent 70%);
+  opacity: 0.3;
+  z-index: 0;
+}
+.portrait img {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 1.35rem;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface-2);
+}
+
+.portrait-badge {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 1rem;
+  inset-inline-start: -0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.portrait-badge .icon { color: var(--accent); }
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.stats li {
+  background: var(--surface);
+  padding: 1rem 1.15rem;
+}
+.stat-value {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat-label {
+  display: block;
+  margin-block-start: 0.2rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   6. Page layout
+   ========================================================================== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+.content, .sidebar { display: grid; align-content: start; gap: 1.15rem; min-inline-size: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ==========================================================================
+   7. Collapsible sections
+   ========================================================================== */
+.section { overflow: clip; }
+
+.section > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.05rem 1.35rem;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease;
+}
+.section > summary::-webkit-details-marker { display: none; }
+.section > summary:hover { background: var(--surface-2); }
+.section > summary:focus-visible { outline-offset: -3px; }
+
+.s-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  flex: none;
+  border-radius: 0.75rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.s-icon .icon { inline-size: 1.15rem; block-size: 1.15rem; }
+
+.s-heading {
+  display: grid;
+  gap: 0.1rem;
+  min-inline-size: 0;
+  font-size: 1.14rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.s-kicker {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.chev {
+  margin-inline-start: auto;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  color: var(--muted);
+  transition: transform 0.22s ease;
+}
+.section[open] > summary { border-block-end: 1px solid var(--line); }
+.section[open] .chev { transform: rotate(180deg); }
+
+.s-body { padding: 1.35rem; }
+.s-body > * + * { margin-block-start: 1rem; }
+
+.s-body .lead {
+  font-size: 1.02rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.7rem;
+}
+.focus {
+  padding: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.focus .icon { color: var(--accent); inline-size: 1.2rem; block-size: 1.2rem; }
+.focus h3 { margin-block: 0.5rem 0.25rem; font-size: 0.9rem; }
+.focus p { color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+
+/* ==========================================================================
+   8. Experience timeline
+   ========================================================================== */
+.timeline {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline > li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.42rem;
+  inset-inline-start: 0;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.timeline > li::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.15rem;
+  inset-block-end: -1.5rem;
+  inset-inline-start: 0.26rem;
+  inline-size: 1px;
+  background: var(--line);
+}
+.timeline > li:last-child::after { display: none; }
+
+.tl-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.65rem;
+}
+.tl-top h3 { font-size: 0.98rem; }
+.tl-org {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.tl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block-start: 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.tl-meta .sep { color: var(--line); }
+.tl-desc {
+  margin-block-start: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.tl-part { color: var(--muted); font-weight: 500; }
+.tl-meta a { color: inherit; text-decoration-color: var(--line); }
+.tl-meta a:hover { color: var(--accent); }
+
+.chip-time {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.highlight-box {
+  margin-block-start: 1.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.highlight-box h3 { font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.bullets {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bullets li {
+  position: relative;
+  padding-inline-start: 1.1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.bullets li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0;
+  inline-size: 0.38rem;
+  block-size: 0.38rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   9. Education table
+   ========================================================================== */
+.table-wrap {
+  container: table / inline-size;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+thead th {
+  padding: 0.6rem 0.85rem;
+  border-block-end: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-align: start;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody th, tbody td {
+  padding: 0.8rem 0.85rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+tbody tr { transition: background-color 0.15s ease; }
+tbody tr:hover { background: var(--surface-2); }
+tbody th { font-weight: 650; }
+
+.cell-label { display: none; }
+
+.grade {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@container table (width < 34rem) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tbody tr {
+    margin-block-end: 0.7rem;
+    padding: 0.35rem 0.9rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+  }
+  tbody tr:last-child { margin-block-end: 0; }
+  tbody tr:hover { background: var(--surface-2); }
+  tbody th {
+    padding: 0.55rem 0 0.3rem;
+    border: 0;
+    background: none;
+    font-size: 1rem;
+  }
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.28rem 0;
+    border: 0;
+    text-align: end;
+  }
+  .cell-label {
+    display: inline;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+}
+
+/* ==========================================================================
+   10. Skills
+   ========================================================================== */
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.1rem 1.5rem;
+}
+.skill-group h3 {
+  margin-block-end: 0.5rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.tags li:hover { border-color: var(--accent); color: var(--accent); }
+
+.cert-note {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.cert-note h3 { margin-block-end: 0.35rem; font-size: 0.86rem; }
+.cert-note p { color: var(--muted); font-size: 0.85rem; }
+.cert-note .fineprint {
+  margin-block-start: 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   11. Sidebar components
+   ========================================================================== */
+.side-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.15rem 1.25rem 0;
+}
+.side-head h2 { font-size: 1rem; }
+.side-head .s-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.65rem;
+}
+.side-head .s-icon .icon { inline-size: 1rem; block-size: 1rem; }
+.side-body { padding: 0.9rem 1.25rem 1.25rem; }
+
+.facts { display: grid; margin: 0; }
+.facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.52rem;
+  border-block-end: 1px dashed var(--line);
+}
+.facts > div:last-child { border-block-end: 0; padding-block-end: 0; }
+.facts dt { color: var(--muted); font-size: 0.8rem; flex: none; }
+.facts dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 550;
+  text-align: end;
+}
+.facts dd .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.flag {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-inline-start: 0.3rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.langs { display: grid; gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+.lang-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.lang-name { font-size: 0.88rem; font-weight: 600; }
+.lang-level { color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+.meter { display: flex; gap: 0.28rem; margin-block-start: 0.35rem; }
+.meter span {
+  block-size: 0.3rem;
+  flex: 1 1 0;
+  border-radius: 999px;
+  background: var(--line);
+}
+.meter span.on { background: var(--accent); }
+.lang-note { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.72rem; }
+
+.ref-name { font-size: 0.95rem; font-weight: 650; }
+.ref-role { margin-block-start: 0.15rem; color: var(--muted); font-size: 0.82rem; }
+.ref-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-start: 0.6rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.ref-phone:hover { text-decoration: underline; }
+
+.cv-card .side-body { display: grid; gap: 0.55rem; }
+.cv-card p { color: var(--muted); font-size: 0.84rem; }
+.cv-card .btn { font-size: 0.84rem; padding-block: 0.6rem; }
+
+/* ==========================================================================
+   12. Alternative formats
+   ========================================================================== */
+.formats-wrap { padding-block-end: clamp(1.75rem, 4vw, 3rem); }
+.formats-intro { color: var(--muted); font-size: 0.88rem; }
+
+.formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.formats a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  block-size: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease,
+    background-color 0.18s ease, transform 0.18s ease;
+}
+.formats a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.formats .icon {
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  color: var(--muted);
+}
+.formats a:hover .icon { color: var(--accent); }
+
+/* ==========================================================================
+   13. Footer
+   ========================================================================== */
+.site-footer {
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2rem;
+  padding-block: clamp(2rem, 5vw, 3.25rem);
+}
+.footer-brand .brand { margin: 0 0 0.75rem; }
+.footer-about { color: var(--muted); font-size: 0.86rem; max-inline-size: 34ch; }
+.footer-h {
+  margin-block-end: 0.7rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-list a, .footer-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.footer-list a:hover { color: var(--accent); }
+.footer-list .icon { color: var(--accent); inline-size: 1rem; block-size: 1rem; }
+
+.footer-socials { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.footer-socials .social { inline-size: 2.2rem; block-size: 2.2rem; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1.1rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+.back-top:hover { color: var(--accent); }
+.back-top .icon { inline-size: 0.9rem; block-size: 0.9rem; }
+
+.anthem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-start: 1rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.anthem:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.anthem img { border-radius: 2px; }
+.anthem .icon { inline-size: 0.9rem; block-size: 0.9rem; }
+.anthem [data-icon-pause] { display: none; }
+.anthem[aria-pressed="true"] [data-icon-play] { display: none; }
+.anthem[aria-pressed="true"] [data-icon-pause] { display: inline-block; }
+
+/* ==========================================================================
+   14. Toast
+   ========================================================================== */
+.toast {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline: 0;
+  z-index: 90;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2rem);
+  margin-inline: auto;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.84rem;
+  font-weight: 550;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast.is-visible { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   15. Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.04s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.08s; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.12s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.16s; }
+  .hero-copy > *:nth-child(6) { animation-delay: 0.2s; }
+  .hero-copy > *:nth-child(7) { animation-delay: 0.24s; }
+  .hero-media { animation: fade 0.8s 0.1s ease both; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.7rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   16. Responsive
+   ========================================================================== */
+@media (max-width: 40em) {
+  .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl-meta .sep { display: none; }
+  .tl-meta { gap: 0.15rem 0.6rem; }
+}
+
+@media (min-width: 40em) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat-value { font-size: 1.8rem; }
+}
+
+@media (min-width: 52em) {
+  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .hero-media { justify-content: flex-end; }
+  .portrait { inline-size: min(100%, 21rem); }
+}
+
+@media (min-width: 62em) {
+  :root { --header-h: 4.5rem; }
+  html { scroll-padding-block-start: 5.5rem; }
+
+  .header-main { flex-wrap: nowrap; }
+  .site-nav { order: 0; flex: 1 1 auto; }
+  .nav-list { justify-content: center; padding: 0; overflow: visible; }
+  .brand-text .brand-role { font-size: 0.7rem; }
+
+  .layout {
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+    gap: 1.35rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 78em) {
+  .portrait { inline-size: min(100%, 22.5rem); }
+}
+
+@media (max-width: 22em) {
+  .brand-role { display: none; }
+  .header-actions .btn span { display: none; }
+  .header-actions .btn { padding: 0.6rem; }
+  .hero h1 { font-size: 2.4rem; }
+}
+
+/* ==========================================================================
+   17. Print
+   ========================================================================== */
+@media print {
+  @page { margin: 15mm; }
+
+  :root { color-scheme: light !important; }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 10.5pt;
+  }
+
+  .skip-link, .site-header, .hero-media, .hero-actions, .socials, .stats,
+  .site-footer, .toast, .formats-wrap, .cv-card .btn, .copy-btn, .chev,
+  .anthem, .back-top, .footer-bottom, .hero::before {
+    display: none !important;
+  }
+
+  .wrap { max-inline-size: none; padding: 0; }
+  .hero { background: none !important; border: 0; }
+  .hero-grid { display: block; padding-block: 0 1rem; }
+  .hero h1 { font-size: 26pt; }
+  .hero-copy { gap: 0.35rem; }
+  .contact-list { margin-block-start: 0.4rem; }
+  .contact-chip { border: 0; padding: 0; background: none; box-shadow: none; }
+  .contact-chip .icon { display: none; }
+  .contact-chip + .contact-chip::before { content: " · "; }
+
+  .layout { display: block; padding-block: 0.75rem; }
+  .content, .sidebar { display: block; }
+  .content > * + *, .sidebar > * + * { margin-block-start: 0.75rem; }
+
+  .card {
+    border: 1px solid #bbb !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    break-inside: auto;
+  }
+  .timeline > li, .focus, .cert-note, .highlight-box, tbody tr, .table-wrap {
+    break-inside: avoid;
+  }
+  .section > summary { break-after: avoid; }
+  .cv-card { display: none !important; }
+  .section > summary {
+    padding: 0.5rem 0.75rem;
+    border-block-end: 1px solid #ddd;
+    background: #f4f4f4 !important;
+  }
+  .section > summary:hover { background: #f4f4f4 !important; }
+  .s-body { padding: 0.75rem; }
+  .s-icon { display: none; }
+  .s-kicker { display: none; }
+  .s-heading { font-size: 12pt; }
+  .s-heading::before { content: "— "; }
+
+  a { color: #111 !important; text-decoration: none; }
+  .tags li, .focus, .highlight-box, .cert-note, .table-wrap {
+    background: #fff !important;
+    border-color: #ccc !important;
+  }
+  .timeline > li::after { background: #ccc; }
+  .chip-time, .grade { border: 1px solid #ccc; background: #fff; color: #111; }
+
+  .footer-about, .footer-h, .footer-list, .footer-socials { display: none; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Yasin Ullah",
+  "jobTitle": "Web Developer & IT Professional",
+  "email": "mailto:yking.kahn@gmail.com",
+  "telephone": "+92-336-1593533",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bannu",
+    "addressRegion": "Khyber Pakhtunkhwa",
+    "addressCountry": "PK"
+  },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bannu University" },
+  "knowsLanguage": ["English", "Urdu", "Pashto", "Arabic"],
+  "sameAs": [
+    "https://www.linkedin.com/in/yasin-ullah-029229232/",
+    "https://www.facebook.com/yking.khan",
+    "https://twitter.com/yking_khan",
+    "https://www.youtube.com/channel/UCzwJ5l02mpXwP9PCL2gLJJg"
+  ]
+}
+</script>
 </head>
 <body>
-<audio controls="" id="player">
-<source src="anthem.mp3" type="audio/mp3"/>
-</audio>
-<table id="isttbl" width="100%">
-<tbody>
-<tr>
-<td align="center" id="headname" valign="middle" width="20%">
-<h2 id="myname"><i><strong>YASIN ULLAH</strong></i></h2>
-<a href="https://www.facebook.com/yking.khan" target="_blank"><strong><img src="fb.jpg"/></strong></a>
-<a href="https://api.whatsapp.com/send?phone=3361593533" target="_blank"><img src="wtsp.jpg"/></a>
-<a href="https://twitter.com/yking_khan" target="_blank"><strong><img src="twit.png"/></strong></a>
-<a href="https://www.youtube.com/channel/UCzwJ5l02mpXwP9PCL2gLJJg" target="_blank"><strong><img src="yt.jpg"/></strong></a>
-</td>
-<td align="center" id="headtxt" valign="middle" width="70%">
-<strong>Address: Village Baker Khel P/O &amp; Tehsil Domel Distt. Bannu</strong><br/>
-<strong>Contact number</strong><strong>:</strong> <strong>0336159355</strong><br/>
-<strong>Email ID:</strong> <a href="mailto:yking.kahn@gmail.com" target="_blank"><strong>yking.kahn@gmail.com</strong></a><br/>
-<strong>Download PDF file of my CV:</strong> <a href="yasin.pdf" target="_blank"><strong>CV/Resume</strong></a><br/>
-<strong>My Social handels:
-						<a href="https://www.linkedin.com/in/yasin-ullah-029229232/" target="_blank"><strong>Linkedin</strong></a> ||
-						<a href="https://api.whatsapp.com/send?phone=3361593533" target="_blank">Whatsapp</a> ||
-						<a href="https://twitter.com/yking_khan" target="_blank"><strong>Twitter</strong></a>
-</strong>
-</td>
-<td align="center" id="imghd" valign="middle" width="29%">
-<img alt="Yasin" src="Yasin.jpg" width="200"/>
-</td>
-</tr>
-</tbody>
-</table>
-<p id="exp" onclick="ranme()" style="cursor:pointer;text-align:center;color:red;font-size:21px">expand<img height="20px" src="exp.png" width="30px"/><span id="coll" style="color:black">collapse</span></p>
-<h2 class="color_bg"> CAREER OBJECTIVE</h2>
-<span class="hidden">
-<p class="padding-lef">Seeking a position in an effective and efficient organization, with an aim to contribute
-			positively towards the objectives of the organization, to the best of my capabilities.</p>
-</span>
-<h2 class="color_bg"> PERSONAL PROFILE</h2>
-<span class="hidden">
-<p class="padding-lef">�  Father Name <span class="blk"></span>Amir Zada</p>
-<p class="padding-lef">�  Date of Birth <span class="blk"></span>10-03-1998 (<span id="brtinf">10 March Nineteen
-				Ninety-Eight</span>) </p>
-<p class="padding-lef">� Domicile <span class="blk"></span>Bannu</p>
-<p class="padding-lef">� Nationality <span class="blk"></span>Pakistani <img height="22px" id="flag" src="pak.gif" style="display: inline-block;border-left: 1px solid;padding-bottom: 5px;" width="30px"/>
-</p>
-<p class="padding-lef">� Religion <span class="blk"></span>Islam</p>
-<p class="padding-lef">� Marital Status <span class="blk"></span>Married</p>
-<p class="padding-lef">�  Phone Numbers <span class="blk"></span>03361593533</p>
-</span>
-<h2 class="color_bg"> ACADEMIC QUALIFICATION</h2>
-<span class="hidden">
-<p> </p>
-<table align="center" id="admc" width="100%">
-<tbody>
-<tr>
-<th align="center" valign="middle">
-<p><strong>Degree</strong></p>
-</th>
-<th align="center" class="mbh" valign="middle">
-<p><strong>Passing Yr</strong></p>
-</th>
-<th align="center" valign="middle">
-<p><strong>Board</strong></p>
-</th>
-<th align="center" valign="middle">
-<p><strong>Marks</strong></p>
-</th>
-<th align="center" valign="middle">
-<p><strong>Division</strong></p>
-</th>
-</tr>
-<tr style="font-size:14px;font-weight:bold;">
-<td align="center" valign="middle">
-<p>Matric</p>
-</td>
-<td align="center" class="mbh" valign="middle">
-<p>2013</p>
-</td>
-<td align="center" valign="middle">
-<p>BISE Bannu</p>
-</td>
-<td align="center" valign="middle">
-<p>667/1050</p>
-</td>
-<td align="center" valign="middle">
-<p>1st Division</p>
-<p> </p>
-</td>
-</tr>
-<tr style="font-size:14px;font-weight:bold;">
-<td align="center" valign="middle">
-<p>ICS</p>
-</td>
-<td align="center" class="mbh" valign="middle">
-<p>2016</p>
-</td>
-<td align="center" valign="middle">
-<p>BISE Bannu</p>
-</td>
-<td align="center" valign="middle">
-<p>692/1100</p>
-</td>
-<td align="center" valign="middle">
-<p>2nd Division</p>
-</td>
-</tr>
-<tr style="font-size:14px;font-weight:bold;">
-<td align="center" valign="middle">
-<p>B. Sc</p>
-</td>
-<td align="center" class="mbh" valign="middle">
-<p>2021</p>
-</td>
-<td align="center" valign="middle">
-<p>Bannu University</p>
-</td>
-<td align="center" valign="middle">
-<p>346/550</p>
-</td>
-<td align="center" valign="middle">
-<p>1st Division</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p><strong> </strong></p>
-</span>
-<h2 class="color_bg"> EXTRASKILLS</h2>
-<span class="hidden">
-<p class="padding-lef">�  Strong interpersonal &amp; communication</p>
-<p class="padding-lef">�  Internet / Computer / Data entry Operator</p>
-<p class="padding-lef">�  computer operator</p>
-<p class="padding-lef">�  MS. Office (<strong>Full Suite</strong> i.e., <strong>Word</strong>, <strong>Excel
-				(VBA)</strong>, <strong>PowerPoint</strong>, <strong>Access</strong>, <strong>Project</strong> etc.)</p>
-<p class="padding-lef">� Web Development (<strong>PHP</strong>, <strong>HTML</strong>,
-			<strong>JavaScript,</strong> <strong>MySQL</strong>, <strong>CSS</strong>, <strong>WordPress</strong>,
-			<strong>Ajax</strong>, <strong>Jquery</strong> <strong>&amp;</strong> Other)
-		</p>
-<p class="padding-lef">� Database manager (<strong>Oracle Form and report</strong>)</p>
-<p class="padding-lef">�  Designing (<strong>Corel Draw</strong>, <strong>Adobe Suite</strong> i.e.,
-			<strong>Photoshop</strong>, <strong>illustrator</strong>, <strong>InDesign</strong>,
-			<strong>Dreamweaver</strong> &amp; other)
-		</p>
-<p class="padding-lef">� <a href="https://www.lynda.com/" target="_blank">Lynda.com</a><a href="#lynda">[^1]</a>
-			Certified in all of Above</p>
-<p class="padding-lef">�  <a href="https://www.pluralsight.com/" target="_blank">pluralsight.com</a>
-			(Digital-Tutors)<a href="#PluralSight"></a> Certified in almost all of above</p>
-<p class="padding-lef">�  <a href="https://www.udemy.com/" target="_blank">udemy.com</a><a href="#udemy"></a>
-			Certified in almost all of above</p>
-</span>
-<h2 class="color_bg"> EXPERIENCES</h2>
-<span class="hidden">
-<p><span class="padding-lef">�</span>  <strong>2 Years</strong> Website Developer / Computer operator in Khalifa
-			Gul Nawaz Hospital (<a href="http://www.kgnthbannu.gov.pk" target="_blank">http://www.kgnthbannu.gov.pk</a>)
-		</p>
-<p><span class="padding-lef">�</span>  <strong>1 Year</strong> dynamic web developer at Mikesoft Software
-			Housing Town-ship Bannu (<a href="https://www.gtvcbbannu.edu.pk" target="_blank">https://www.gtvcbbannu.edu.pk</a>)</p>
-<p><span class="padding-lef">�</span>  <strong>2 Years Software</strong> development Experience at my own
-			software housing in Zalmai Net Cafe and software housing</p>
-<p><span class="padding-lef">�</span>  <strong>About 4-years</strong> Graphic design experience in Zalmai net
-			cafe Photoshop, Illustrator, CorelDraw (part time)</p>
-<p><span class="padding-lef">�</span>  Developed many accountings software for business-persons</p>
-<p><span class="padding-lef">�</span>  Small Home, Office and Business <strong>networking</strong>.</p>
-<p><span class="padding-lef">�</span>  8 Month of <strong>NADRA</strong> Experience as an OPL employee</p>
-<p><span class="padding-lef">�</span>  <span id="expnser">9</span> of <strong>NADRA NSER BISP</strong> (Binazir
-			Income Support Program) working as <strong>Junior Executive/OIC/Focal Person</strong> (<strong>Ended Jan
-				2026</strong>)</p>
-</span>
-<h2 class="color_bg"> LANGUAGES</h2>
-<span class="hidden">
-<p><span class="padding-lef">�</span>  ENGLISH (read, write, speak, <strong>Type</strong>)</p>
-<p><span class="padding-lef">�</span>  URDU (read, write, speak, <strong>Type</strong>)</p>
-<p><span class="padding-lef">�</span>  PUSHTO (read, write, speak, <strong>Type</strong>)</p>
-<p><span class="padding-lef">�</span>  Arabic (read, write, <strong>Type</strong>)</p>
-</span>
-<h2 class="color_bg"> REFERENCES</h2>
-<span class="hidden">
-<p>   Qadir Ullah (Senior Executive in NADRA, working as in charge of SMU Domel) # +92-3359798980</p>
-</span>
-<hr/>
-<p></p>
-<p></p>
-<p></p>
-<p><a href="#" id="lynda">[^1]</a> Lynda.com is rated as 2nd top Online Education library by <a href="https://www.upwork.com/blog/2014/02/10-top-sites-online-education/" target="_blank">upwork.com</a></p>
-<p><a href="#" id="PluralSight"></a> pluralsight.com is rated as 2nd top Online Education library by <a href="https://www.elearnscanner.com/en/blog/Top-14-Best-eLearning-Platforms-with-Great-Online-Courses/" target="_blank">elearnscanner.com</a></p>
-<p><a href="#" id="udemy"></a> Udemy.com is rated as 3rd top Online Education library by <a href="https://www.upwork.com/blog/2014/02/10-top-sites-online-education/" target="_blank">upwork.com</a></p>
-<div class="cv-links">
-<h3>Alternative CV Formats</h3>
-<div class="cv-grid">
-<a class="cv-link" href="cv17.html" target="_blank">CV Format 1</a>
-<a class="cv-link" href="cv2.html" target="_blank">CV Format 2</a>
-<a class="cv-link" href="cv3.html" target="_blank">CV Format 3</a>
-<a class="cv-link" href="cv4.html" target="_blank">CV Format 4</a>
-<a class="cv-link" href="cv5.html" target="_blank">CV Format 5</a>
-<a class="cv-link" href="cv6.html" target="_blank">CV Format 6</a>
-<a class="cv-link" href="cv7.html" target="_blank">CV Format 7</a>
-<a class="cv-link" href="cv8.html" target="_blank">CV Format 8</a>
-<a class="cv-link" href="cv9.html" target="_blank">CV Format 9</a>
-<a class="cv-link" href="cv10.html" target="_blank">CV Format 10</a>
-<a class="cv-link" href="cv11.html" target="_blank">CV Format 11</a>
-<a class="cv-link" href="cv12.html" target="_blank">CV Format 12</a>
-<a class="cv-link" href="cv13.html" target="_blank">CV Format 13</a>
-<a class="cv-link" href="cv14.html" target="_blank">CV Format 14</a>
-<a class="cv-link" href="cv15.html" target="_blank">CV Format 15</a>
-<a class="cv-link" href="cv16.html" target="_blank">CV Format 16</a>
-<a class="cv-link" href="cv.html" target="_blank">CV Format 17</a>
-<a class="cv-link" href="cv18.html" target="_blank">CV Format 18</a>
-<a class="cv-link" href="index.html" target="_blank">Portfolio 1</a>
-<a class="cv-link" href="index5.html" target="_blank">Portfolio 2</a>
-<a class="cv-link" href="index6.html" target="_blank">Portfolio 3</a>
-</div>
-</div>
-<script src="./pwa-register.js" type="module"></script></body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3L11 7.5 9 9a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.2 2 2 0 0 1 6 3Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></symbol>
+  <symbol id="i-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.5 3.5 0 0 1 0 7M17.5 14.5a6.5 6.5 0 0 1 4 5.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-2 7 5-3 5 3-2-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M12 17v-3.6a2.4 2.4 0 0 1 4.8 0V17"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15.5 3H13a4.5 4.5 0 0 0-4.5 4.5V11H6v3.5h2.5V21H12v-6.5h2.8l.7-3.5H12V7.8c0-.8.4-1.3 1.3-1.3h2.2V3Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 5 2.5-5 2.5v-5Z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9.3 8.4c.2-.4.5-.4.7 0l.8 1.5c.2.3 0 .7-.3.9l-.5.4c.4 1 1.2 1.8 2.2 2.2l.4-.5c.2-.3.6-.4.9-.3l1.5.8c.4.2.4.5 0 .7-1.3.8-3.7-.2-5.1-1.6s-2.4-3.8-1.6-5.1Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-main">
+    <a class="brand" href="#top" aria-label="Yasin Ullah — back to top">
+      <span class="brand-mark" aria-hidden="true">YU</span>
+      <span class="brand-text">
+        <span class="brand-name">Yasin Ullah</span>
+        <span class="brand-role">Web Developer</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Page sections">
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#formats">Formats</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-primary" href="yasin.pdf" download aria-label="Download CV" title="Download CV">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        <span>Download CV</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            Bannu, Khyber Pakhtunkhwa · Pakistan
+          </p>
+
+          <h1 id="hero-title">Yasin Ullah<span class="accent-dot">.</span></h1>
+
+          <p class="hero-role">Web Developer <span>·</span> Software Engineer <span>·</span> Data Operations</p>
+
+          <p class="hero-lede">
+            I build web applications and keep data operations running. My background spans
+            full-stack development, graphic design and public-sector service delivery — with a
+            focus on practical software that solves everyday problems.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-chip">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                <a href="mailto:yking.kahn@gmail.com" class="contact-link">yking.kahn@gmail.com</a>
+                <button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email address to clipboard">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                </button>
+              </span>
+            </li>
+            <li>
+              <a class="contact-chip" href="tel:+923361593533">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                0336&nbsp;1593533
+              </a>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="yasin.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Download CV
+            </a>
+            <a class="btn btn-ghost" href="mailto:yking.kahn@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              Email me
+            </a>
+          </div>
+
+          <ul class="socials" aria-label="Social profiles">
+            <li>
+              <a class="social" href="https://www.linkedin.com/in/yasin-ullah-029229232/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social" href="https://api.whatsapp.com/send?phone=3361593533" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social" href="https://twitter.com/yking_khan" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile" title="X / Twitter">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social" href="https://www.facebook.com/yking.khan" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile" title="Facebook">
+                <svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social" href="https://www.youtube.com/channel/UCzwJ5l02mpXwP9PCL2gLJJg" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel" title="YouTube">
+                <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="portrait">
+            <img src="Yasin.jpg" alt="Portrait of Yasin Ullah" width="365" height="469" fetchpriority="high" decoding="async">
+            <span class="portrait-badge">
+              <svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg>
+              B.Sc · Bannu University
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="stats" aria-label="Career at a glance">
+        <li>
+          <span class="stat-value">9+</span>
+          <span class="stat-label">Years of hands-on experience</span>
+        </li>
+        <li>
+          <span class="stat-value">6</span>
+          <span class="stat-label">Organisations &amp; roles</span>
+        </li>
+        <li>
+          <span class="stat-value">4</span>
+          <span class="stat-label">Languages spoken</span>
+        </li>
+        <li>
+          <span class="stat-value">3</span>
+          <span class="stat-label">Certification platforms</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <div class="content">
+
+      <details class="card section" id="about" open>
+        <summary>
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-target"/></svg>
+          </span>
+          <h2 class="s-heading">
+            <span class="s-kicker">01 — Objective</span>
+            Career objective
+          </h2>
+          <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="s-body">
+          <p class="lead">
+            Seeking a position in an effective and efficient organization, with an aim to
+            contribute positively towards the objectives of the organization, to the best of
+            my capabilities.
+          </p>
+
+          <div class="focus-grid">
+            <div class="focus">
+              <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+              <h3>Web development</h3>
+              <p>PHP, JavaScript, MySQL and WordPress — from database design to the front end.</p>
+            </div>
+            <div class="focus">
+              <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+              <h3>Data &amp; office systems</h3>
+              <p>Excel VBA, Access, Oracle Forms &amp; Reports, data entry and computer operations.</p>
+            </div>
+            <div class="focus">
+              <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
+              <h3>Design</h3>
+              <p>Photoshop, Illustrator, InDesign and CorelDRAW for print and digital material.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card section" id="experience" open>
+        <summary>
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-briefcase"/></svg>
+          </span>
+          <h2 class="s-heading">
+            <span class="s-kicker">02 — Career</span>
+            Experience
+          </h2>
+          <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="s-body">
+          <ol class="timeline">
+            <li>
+              <div class="tl-top">
+                <h3>Junior Executive / OIC / Focal Person</h3>
+              </div>
+              <p class="tl-org">NADRA NSER — Benazir Income Support Programme</p>
+              <p class="tl-meta">
+                <span>Bannu</span>
+                <span class="sep">·</span>
+                <span>Ended January 2026</span>
+                <span class="sep">·</span>
+                <span class="chip-time" id="bispOut">Tenure</span>
+              </p>
+              <p class="tl-desc">
+                Worked as Junior Executive, Officer-in-Charge and focal person for NSER/BISP
+                beneficiary services.
+              </p>
+            </li>
+
+            <li>
+              <div class="tl-top">
+                <h3>OPL Employee</h3>
+              </div>
+              <p class="tl-org">National Database &amp; Registration Authority (NADRA)</p>
+              <p class="tl-meta">
+                <span>8 months</span>
+              </p>
+              <p class="tl-desc">
+                Handled day-to-day registration operations as an OPL employee.
+              </p>
+            </li>
+
+            <li>
+              <div class="tl-top">
+                <h3>Website Developer / Computer Operator</h3>
+              </div>
+              <p class="tl-org">Khalifa Gul Nawaz Hospital (KGN), Bannu</p>
+              <p class="tl-meta">
+                <span>2 years</span>
+                <span class="sep">·</span>
+                <a href="http://www.kgnthbannu.gov.pk" target="_blank" rel="noopener noreferrer">kgnthbannu.gov.pk</a>
+              </p>
+              <p class="tl-desc">
+                Developed and maintained the hospital's website and handled day-to-day
+                computer operations.
+              </p>
+            </li>
+
+            <li>
+              <div class="tl-top">
+                <h3>Dynamic Web Developer</h3>
+              </div>
+              <p class="tl-org">Mikesoft Software, Housing Township Bannu</p>
+              <p class="tl-meta">
+                <span>1 year</span>
+                <span class="sep">·</span>
+                <a href="https://www.gtvcbbannu.edu.pk" target="_blank" rel="noopener noreferrer">gtvcbbannu.edu.pk</a>
+              </p>
+              <p class="tl-desc">
+                Built dynamic web applications and delivered client project work.
+              </p>
+            </li>
+
+            <li>
+              <div class="tl-top">
+                <h3>Software Developer — Own Practice</h3>
+              </div>
+              <p class="tl-org">Zalmai Net Cafe &amp; Software House</p>
+              <p class="tl-meta">
+                <span>2 years</span>
+              </p>
+              <p class="tl-desc">
+                Ran a small software house, building applications and accounting systems for
+                local businesses.
+              </p>
+            </li>
+
+            <li>
+              <div class="tl-top">
+                <h3>Graphic Designer <span class="tl-part">(part-time)</span></h3>
+              </div>
+              <p class="tl-org">Zalmai Net Cafe</p>
+              <p class="tl-meta">
+                <span>About 4 years</span>
+              </p>
+              <p class="tl-desc">
+                Designed print and digital material using Photoshop, Illustrator and CorelDRAW.
+              </p>
+            </li>
+          </ol>
+
+          <div class="highlight-box">
+            <h3>Also experienced in</h3>
+            <ul class="bullets">
+              <li>Accounting software for local business owners</li>
+              <li>Small home, office and business networking</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="card section" id="education" open>
+        <summary>
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-graduation"/></svg>
+          </span>
+          <h2 class="s-heading">
+            <span class="s-kicker">03 — Education</span>
+            Academic qualification
+          </h2>
+          <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="s-body">
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Academic qualifications</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Degree</th>
+                  <th scope="col">Passing year</th>
+                  <th scope="col">Board / University</th>
+                  <th scope="col">Marks</th>
+                  <th scope="col">Division</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Matric</th>
+                  <td><span class="cell-label">Year</span>2013</td>
+                  <td><span class="cell-label">Board</span>BISE Bannu</td>
+                  <td><span class="cell-label">Marks</span>667 / 1050</td>
+                  <td><span class="cell-label">Division</span><span class="grade">1st Division</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">ICS</th>
+                  <td><span class="cell-label">Year</span>2016</td>
+                  <td><span class="cell-label">Board</span>BISE Bannu</td>
+                  <td><span class="cell-label">Marks</span>692 / 1100</td>
+                  <td><span class="cell-label">Division</span><span class="grade">2nd Division</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">B.Sc</th>
+                  <td><span class="cell-label">Year</span>2021</td>
+                  <td><span class="cell-label">University</span>Bannu University</td>
+                  <td><span class="cell-label">Marks</span>346 / 550</td>
+                  <td><span class="cell-label">Division</span><span class="grade">1st Division</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="card section" id="skills" open>
+        <summary>
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-code"/></svg>
+          </span>
+          <h2 class="s-heading">
+            <span class="s-kicker">04 — Capabilities</span>
+            Skills &amp; certifications
+          </h2>
+          <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="s-body">
+          <div class="skill-groups">
+            <div class="skill-group">
+              <h3>Web development</h3>
+              <ul class="tags">
+                <li>PHP</li>
+                <li>HTML</li>
+                <li>JavaScript</li>
+                <li>MySQL</li>
+                <li>CSS</li>
+                <li>WordPress</li>
+                <li>AJAX</li>
+                <li>jQuery</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3>Microsoft Office</h3>
+              <ul class="tags">
+                <li>Word</li>
+                <li>Excel (VBA)</li>
+                <li>PowerPoint</li>
+                <li>Access</li>
+                <li>Project</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3>Design</h3>
+              <ul class="tags">
+                <li>CorelDRAW</li>
+                <li>Photoshop</li>
+                <li>Illustrator</li>
+                <li>InDesign</li>
+                <li>Dreamweaver</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3>Data &amp; systems</h3>
+              <ul class="tags">
+                <li>Data entry</li>
+                <li>Computer operations</li>
+                <li>Oracle Forms &amp; Reports</li>
+                <li>Networking</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3>Professional</h3>
+              <ul class="tags">
+                <li>Interpersonal &amp; communication</li>
+                <li>Team coordination</li>
+                <li>Problem solving</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cert-note">
+            <h3>Certifications</h3>
+            <p>
+              Certified in all of the above through
+              <a href="https://www.lynda.com/" target="_blank" rel="noopener noreferrer">Lynda.com</a>,
+              and in almost all of them through
+              <a href="https://www.pluralsight.com/" target="_blank" rel="noopener noreferrer">Pluralsight</a>
+              and
+              <a href="https://www.udemy.com/" target="_blank" rel="noopener noreferrer">Udemy</a>.
+            </p>
+            <p class="fineprint">
+              Lynda.com was rated 2nd among top online education libraries by upwork.com;
+              Pluralsight 2nd by elearnscanner.com; Udemy 3rd by upwork.com.
+            </p>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <aside class="sidebar" aria-label="Personal details and references">
+
+      <section class="card" aria-labelledby="profile-title">
+        <div class="side-head">
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-user"/></svg>
+          </span>
+          <h2 id="profile-title">Personal profile</h2>
+        </div>
+        <div class="side-body">
+          <dl class="facts">
+            <div>
+              <dt>Father's name</dt>
+              <dd>Amir Zada</dd>
+            </div>
+            <div>
+              <dt>Date of birth</dt>
+              <dd>10 March 1998<span class="sub" id="ageOut">Age</span></dd>
+            </div>
+            <div>
+              <dt>Domicile</dt>
+              <dd>Bannu, KPK</dd>
+            </div>
+            <div>
+              <dt>Nationality</dt>
+              <dd>Pakistani<img class="flag" src="pak.gif" alt="" width="22" height="15" loading="lazy"></dd>
+            </div>
+            <div>
+              <dt>Religion</dt>
+              <dd>Islam</dd>
+            </div>
+            <div>
+              <dt>Marital status</dt>
+              <dd>Married</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+923361593533">0336&nbsp;1593533</a></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="languages-title">
+        <div class="side-head">
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-globe"/></svg>
+          </span>
+          <h2 id="languages-title">Languages</h2>
+        </div>
+        <div class="side-body">
+          <ul class="langs">
+            <li>
+              <div class="lang-head">
+                <span class="lang-name">English</span>
+                <span class="lang-level">Full</span>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+              </div>
+              <p class="lang-note">Read · Write · Speak · Type</p>
+            </li>
+            <li>
+              <div class="lang-head">
+                <span class="lang-name">Urdu</span>
+                <span class="lang-level">Full</span>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+              </div>
+              <p class="lang-note">Read · Write · Speak · Type</p>
+            </li>
+            <li>
+              <div class="lang-head">
+                <span class="lang-name">Pashto</span>
+                <span class="lang-level">Full</span>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+              </div>
+              <p class="lang-note">Read · Write · Speak · Type</p>
+            </li>
+            <li>
+              <div class="lang-head">
+                <span class="lang-name">Arabic</span>
+                <span class="lang-level">Working</span>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+              </div>
+              <p class="lang-note">Read · Write · Type</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="references-title">
+        <div class="side-head">
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-users"/></svg>
+          </span>
+          <h2 id="references-title">References</h2>
+        </div>
+        <div class="side-body">
+          <p class="ref-name">Qadir Ullah</p>
+          <p class="ref-role">Senior Executive, NADRA — In-charge, SMU Domel</p>
+          <a class="ref-phone" href="tel:+923359798980">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            +92&nbsp;335&nbsp;9798980
+          </a>
+        </div>
+      </section>
+
+      <section class="card cv-card" aria-labelledby="cv-title">
+        <div class="side-head">
+          <span class="s-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-download"/></svg>
+          </span>
+          <h2 id="cv-title">Curriculum vitae</h2>
+        </div>
+        <div class="side-body">
+          <p>Download the full CV in PDF format, or print this page for a paper copy.</p>
+          <a class="btn btn-primary" href="yasin.pdf" download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download PDF
+          </a>
+          <button class="btn btn-ghost" id="printBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>
+            Print this page
+          </button>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <div class="wrap formats-wrap">
+    <details class="card section" id="formats" open>
+      <summary>
+        <span class="s-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-grid"/></svg>
+        </span>
+        <h2 class="s-heading">
+          <span class="s-kicker">05 — Archive</span>
+          Alternative CV &amp; portfolio formats
+        </h2>
+        <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </summary>
+      <div class="s-body">
+        <p class="formats-intro">
+          Prefer a different layout? Browse alternate versions of my CV and portfolio,
+          each in its own style.
+        </p>
+        <ul class="formats">
+          <li><a href="cv17.html" target="_blank" rel="noopener">CV Format 1<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv2.html" target="_blank" rel="noopener">CV Format 2<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv3.html" target="_blank" rel="noopener">CV Format 3<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv4.html" target="_blank" rel="noopener">CV Format 4<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv5.html" target="_blank" rel="noopener">CV Format 5<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv6.html" target="_blank" rel="noopener">CV Format 6<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv7.html" target="_blank" rel="noopener">CV Format 7<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv8.html" target="_blank" rel="noopener">CV Format 8<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv9.html" target="_blank" rel="noopener">CV Format 9<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv10.html" target="_blank" rel="noopener">CV Format 10<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv11.html" target="_blank" rel="noopener">CV Format 11<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv12.html" target="_blank" rel="noopener">CV Format 12<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv13.html" target="_blank" rel="noopener">CV Format 13<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv14.html" target="_blank" rel="noopener">CV Format 14<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv15.html" target="_blank" rel="noopener">CV Format 15<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv16.html" target="_blank" rel="noopener">CV Format 16<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv.html" target="_blank" rel="noopener">CV Format 17<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="cv18.html" target="_blank" rel="noopener">CV Format 18<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="index.html" target="_blank" rel="noopener">Portfolio 1<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="index5.html" target="_blank" rel="noopener">Portfolio 2<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="index6.html" target="_blank" rel="noopener">Portfolio 3<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Yasin Ullah — back to top">
+        <span class="brand-mark" aria-hidden="true">YU</span>
+        <span class="brand-text">
+          <span class="brand-name">Yasin Ullah</span>
+          <span class="brand-role">Web Developer</span>
+        </span>
+      </a>
+      <p class="footer-about">
+        Web developer and IT professional based in Bannu, Khyber Pakhtunkhwa — building
+        practical software and dependable data operations.
+      </p>
+      <button class="anthem" id="anthemBtn" type="button" aria-pressed="false">
+        <img src="pak.gif" alt="" width="24" height="16" loading="lazy">
+        <span class="anthem-label">Play national anthem</span>
+        <svg class="icon" data-icon-play aria-hidden="true"><use href="#i-play"/></svg>
+        <svg class="icon" data-icon-pause aria-hidden="true"><use href="#i-pause"/></svg>
+      </button>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Get in touch</h2>
+      <ul class="footer-list">
+        <li>
+          <a href="mailto:yking.kahn@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            yking.kahn@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="tel:+923361593533">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            0336&nbsp;1593533
+          </a>
+        </li>
+        <li>
+          <span>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            Village Baker Khel, P/O &amp; Tehsil Domel, District Bannu
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Elsewhere</h2>
+      <ul class="footer-socials">
+        <li>
+          <a class="social" href="https://www.linkedin.com/in/yasin-ullah-029229232/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social" href="https://api.whatsapp.com/send?phone=3361593533" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social" href="https://twitter.com/yking_khan" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile" title="X / Twitter">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social" href="https://www.facebook.com/yking.khan" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile" title="Facebook">
+            <svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="social" href="https://www.youtube.com/channel/UCzwJ5l02mpXwP9PCL2gLJJg" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel" title="YouTube">
+            <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Yasin Ullah. All rights reserved.</p>
+    <a class="back-top" href="#top">
+      Back to top
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+    </a>
+  </div>
+</footer>
+
+<audio id="player" src="anthem.mp3" preload="none" hidden></audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-	var vid = document.getElementById("player");
-	vid.volume = 0.3;
-	var a = 1;
-	$('#flag').click(function () {
-		if (a == 2) {
-			document.getElementById("player").pause()
-			a = 1
-		} else {
-			document.getElementById("player").play()
-			a = 2
-		}
-	});
-	today = new Date()
-	past = new Date(2022, 1, 18)
-	function calcDate(date1, date2) {
-		var diff = date1.getTime() - date2.getTime();
-		var day = 1000 * 60 * 60 * 24;
-		var totalDays = Math.floor(diff / day);
-		var years = date1.getFullYear() - date2.getFullYear();
-		var months = date1.getMonth() - date2.getMonth();
-		var days = date1.getDate() - date2.getDate();
-		if (days < 0) {
-			months--;
-			var prevMonth = new Date(date1.getFullYear(), date1.getMonth(), 0).getDate();
-			days += prevMonth;
-		}
-		if (months < 0) {
-			years--;
-			months += 12;
-		}
-		var weeks = Math.floor(days / 7);
-		var remainingDays = days % 7;
-		var message = "";
-		message += totalDays + " days | ";
-		message += (years * 12 + months) + " months | ";
-		message += years + " year(s) , ";
-		message += months + " months, " + weeks + " weeks, and " + remainingDays + " days\n";
-		return message;
-	}
-	var bispEndDate = new Date(2026, 0, 1);
-	a = calcDate(bispEndDate, past)
-	document.getElementById("expnser").innerHTML = a;
-	past = new Date(1998, 3, 10)
-	b = calcDate(today, past)
-	document.getElementById("brtinf").innerHTML = b;
-	$('.color_bg').click(function (event) {
-		var isDim = $(event.target).is('.color_bg');
-		if (isDim) {
-			$(this).next().slideToggle('300', "easeOutBounce", function () {
-			});
-			$(this).toggleClass("trans")
-		}
-	});
-	if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-		function randomIntFromInterval(min, max) {
-			return Math.floor(Math.random() * (max - min + 1) + min)
-		}
-		var rnda = randomIntFromInterval(1, 2)
-		if (rnda == 1) {
-			document.getElementsByClassName("color_bg").click()
-			document.getElementsByClassName("color_bg").click()
-			document.getElementsByClassName("color_bg").click()
-		} else {
-		}
-	}
-	function ranme() {
-		var expnd = ""
-		$('.color_bg').click()
-		setTimeout(function () {
-			$('.hidden').each(function (index, value) {
-				console.log(document.getElementsByClassName("hidden")[index].style.display)
-				expnd += value.style.display == "none"
-			});
-			if (/false/.test(expnd)) {
-				document.getElementById("exp").style.color = "red";
-				document.getElementById("coll").style.color = "black";
-			} else {
-				document.getElementById("exp").style.color = "black";
-				document.getElementById("coll").style.color = "red";
-			}
-		}, 500)
-	}
+(function () {
+  "use strict";
+
+  var $ = function (selector, root) { return (root || document).querySelector(selector); };
+  var $$ = function (selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  };
+
+  /* Current year */
+  var yearEl = $("#year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ------------------------------------------------------------------
+     Colour scheme: follow the OS by default, allow an explicit override.
+     ------------------------------------------------------------------ */
+  var themeMeta = document.querySelector('meta[name="color-scheme"]');
+  var themeBtn = $("#themeToggle");
+  var schemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function storedTheme() {
+    try { return localStorage.getItem("yu-theme"); } catch (e) { return null; }
+  }
+
+  function currentTheme() {
+    var value = themeMeta ? themeMeta.getAttribute("content") : "light dark";
+    if (value === "light" || value === "dark") return value;
+    return schemeMedia.matches ? "dark" : "light";
+  }
+
+  function syncThemeButton() {
+    if (!themeBtn) return;
+    var dark = currentTheme() === "dark";
+    themeBtn.classList.toggle("is-dark", dark);
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+
+  function setTheme(value) {
+    if (themeMeta) themeMeta.setAttribute("content", value || "light dark");
+    syncThemeButton();
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      var system = schemeMedia.matches ? "dark" : "light";
+      var store = next === system ? null : next;
+      try {
+        if (store) localStorage.setItem("yu-theme", store);
+        else localStorage.removeItem("yu-theme");
+      } catch (e) {}
+      setTheme(store);
+    });
+  }
+
+  if (typeof schemeMedia.addEventListener === "function") {
+    schemeMedia.addEventListener("change", function () {
+      if (!storedTheme()) setTheme(null);
+    });
+  }
+  syncThemeButton();
+
+  /* ------------------------------------------------------------------
+     Toast + copy email
+     ------------------------------------------------------------------ */
+  var toast = $("#toast");
+  var toastTimer;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2400);
+  }
+
+  var copyBtn = $("#copyEmail");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var email = "yking.kahn@gmail.com";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          showToast("Email address copied");
+        }).catch(function () {
+          window.location.href = "mailto:" + email;
+        });
+      } else {
+        window.location.href = "mailto:" + email;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     National anthem
+     ------------------------------------------------------------------ */
+  var player = $("#player");
+  var anthemBtn = $("#anthemBtn");
+
+  if (player && anthemBtn) {
+    player.volume = 0.3;
+    var anthemLabel = $(".anthem-label", anthemBtn);
+
+    var syncAnthem = function () {
+      var playing = !player.paused;
+      anthemBtn.setAttribute("aria-pressed", String(playing));
+      if (anthemLabel) {
+        anthemLabel.textContent = playing ? "Pause national anthem" : "Play national anthem";
+      }
+    };
+
+    anthemBtn.addEventListener("click", function () {
+      if (player.paused) {
+        var promise = player.play();
+        if (promise && promise.catch) {
+          promise.catch(function () {
+            showToast("The audio could not be played");
+          });
+        }
+      } else {
+        player.pause();
+      }
+    });
+
+    player.addEventListener("play", syncAnthem);
+    player.addEventListener("pause", syncAnthem);
+    syncAnthem();
+  }
+
+  /* ------------------------------------------------------------------
+     Live durations
+     ------------------------------------------------------------------ */
+  function diffParts(from, to) {
+    var years = to.getFullYear() - from.getFullYear();
+    var months = to.getMonth() - from.getMonth();
+    var days = to.getDate() - from.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      days += new Date(to.getFullYear(), to.getMonth(), 0).getDate();
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+    return { years: years, months: months, days: days };
+  }
+
+  function humanDuration(parts, includeDays) {
+    var out = [];
+    if (parts.years) out.push(parts.years + (parts.years === 1 ? " year" : " years"));
+    if (parts.months) out.push(parts.months + (parts.months === 1 ? " month" : " months"));
+    if (includeDays && parts.days) out.push(parts.days + (parts.days === 1 ? " day" : " days"));
+    return out.join(", ") || "Less than a month";
+  }
+
+  var today = new Date();
+  var ageEl = $("#ageOut");
+  if (ageEl) ageEl.textContent = humanDuration(diffParts(new Date(1998, 2, 10), today), false);
+
+  var bispEl = $("#bispOut");
+  if (bispEl) {
+    bispEl.textContent = humanDuration(
+      diffParts(new Date(2022, 1, 18), new Date(2026, 0, 1)),
+      false
+    );
+  }
+
+  /* ------------------------------------------------------------------
+     Printing: make sure every section is expanded.
+     ------------------------------------------------------------------ */
+  var closedDetails = [];
+
+  window.addEventListener("beforeprint", function () {
+    closedDetails = $$("details:not([open])");
+    closedDetails.forEach(function (details) { details.open = true; });
+  });
+
+  window.addEventListener("afterprint", function () {
+    closedDetails.forEach(function (details) { details.open = false; });
+    closedDetails = [];
+  });
+
+  var printBtn = $("#printBtn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+  /* Open a collapsed section when it is linked to directly. */
+  function openFromHash() {
+    if (!window.location.hash) return;
+    var target;
+    try { target = document.querySelector(window.location.hash); } catch (e) { return; }
+    if (target && target.tagName === "DETAILS") target.open = true;
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+
+  /* ------------------------------------------------------------------
+     Highlight the section currently in view.
+     ------------------------------------------------------------------ */
+  var navLinks = $$(".site-nav a[href^='#']");
+  var navTargets = new Map();
+
+  navLinks.forEach(function (link) {
+    var id = link.getAttribute("href").slice(1);
+    var el = document.getElementById(id);
+    if (el) navTargets.set(el, link);
+  });
+
+  if ("IntersectionObserver" in window && navTargets.size) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) { link.removeAttribute("aria-current"); });
+        var link = navTargets.get(entry.target);
+        if (link) link.setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+
+    navTargets.forEach(function (_link, el) { observer.observe(el); });
+  }
+})();
 </script>
+<script src="./pwa-register.js" type="module"></script>
+</body>
 </html>
