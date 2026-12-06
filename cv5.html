@@ -462,7 +462,7 @@
 <div class="profile-item"><span class="label">Domicile:</span> <span class="value">Bannu</span></div>
 <div class="profile-item">
 <span class="label">Nationality:</span> <span class="value">Pakistani</span>
-<img alt="Pakistan Flag" id="pakistan-flag" src="pak.gif" title="Play National Anthem"/>
+<img alt="Pakistan Flag" id="pakistan-flag" src="pak.gif"/>
 </div>
 <div class="profile-item"><span class="label">Religion:</span> <span class="value">Islam</span></div>
 <div class="profile-item"><span class="label">Marital Status:</span> <span class="value">Married</span></div>
@@ -602,9 +602,7 @@
 <p>© <span id="current-year"></span> Yasin Ullah. This Chronicle is faithfully recorded.</p>
 </footer>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
 <div class="fixed-controls">
-<button class="control-button" id="audio-toggle" title="Toggle Anthem"><i class="fas fa-music"></i></button>
 </div>
 <script>
     $(document).ready(function() {
@@ -655,28 +653,6 @@
         });
 
         // Audio Player
-        const audioPlayer = document.getElementById('player');
-        const audioToggleButton = $('#audio-toggle');
-        const pakistanFlag = $('#pakistan-flag');
-        audioPlayer.volume = 0.15; 
-        let audioPlaying = false;
-
-        function toggleAudio() {
-            if (audioPlaying) {
-                audioPlayer.pause();
-                audioToggleButton.html('<i class="fas fa-music"></i>'); // Show play icon
-            } else {
-                audioPlayer.play().catch(error => console.warn("Audio play prevented by browser:", error));
-                audioToggleButton.html('<i class="fas fa-pause"></i>'); // Show pause icon
-            }
-            audioPlaying = !audioPlaying;
-        }
-
-        audioToggleButton.on('click', toggleAudio);
-        if (pakistanFlag.length) { // Check if element exists
-            pakistanFlag.on('click', toggleAudio);
-        }
-        
         // Date Calculation Function
         function calcDate(date1, date2) {
             var diff = Math.abs(date1.getTime() - date2.getTime());

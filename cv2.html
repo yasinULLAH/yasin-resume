@@ -572,7 +572,7 @@
 <div class="profile-item"><span class="label">Domicile:</span> <span class="value">Bannu</span></div>
 <div class="profile-item">
 <span class="label">Nationality:</span> <span class="value">Pakistani</span>
-<img alt="Pakistan Flag" id="pakistan-flag" src="pak.gif" title="Toggle National Anthem"/>
+<img alt="Pakistan Flag" id="pakistan-flag" src="pak.gif"/>
 </div>
 <div class="profile-item"><span class="label">Religion:</span> <span class="value">Islam</span></div>
 <div class="profile-item"><span class="label">Marital Status:</span> <span class="value">Married</span></div>
@@ -699,8 +699,6 @@
 <p>© <span id="current-year"></span> Yasin Ullah. All Rights Reserved. System Interface v2.0</p>
 </footer>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
-<button id="audio-toggle" title="Toggle Music">🔊</button>
 <script>
     $(window).on('load', function() { // Use $(window).on('load') for preloader to ensure all assets are loaded
         setTimeout(function() {
@@ -734,26 +732,6 @@
         });
 
         // Audio Player
-        const audioPlayer = document.getElementById('player');
-        const audioToggleButton = $('#audio-toggle');
-        const pakistanFlag = $('#pakistan-flag');
-        audioPlayer.volume = 0.2; // Reduced volume slightly
-        let audioPlaying = false;
-
-        function toggleAudio() {
-            if (audioPlaying) {
-                audioPlayer.pause();
-                audioToggleButton.text('🔊').removeClass('playing');
-            } else {
-                audioPlayer.play().catch(error => console.warn("Audio play prevented by browser:", error));
-                audioToggleButton.text('🔇').addClass('playing');
-            }
-            audioPlaying = !audioPlaying;
-        }
-
-        audioToggleButton.on('click', toggleAudio);
-        pakistanFlag.on('click', toggleAudio);
-        
         // Date Calculation Function
         function calcDate(date1, date2) {
             var diff = Math.abs(date1.getTime() - date2.getTime());

@@ -260,9 +260,6 @@
 <link href="manifest.json" rel="manifest"/>
 </head>
 <body>
-<audio controls="" id="player">
-<source src="anthem.mp3" type="audio/mp3"/>
-</audio>
 <table id="isttbl" width="100%">
 <tbody>
 <tr>
@@ -473,20 +470,6 @@
 </div>
 <script src="./pwa-register.js" type="module"></script></body>
 <script>
-	var vid = document.getElementById("player");
-	vid.volume = 0.3;
-	var a = 1;
-	$('#flag').click(function () {
-		if (a == 2) {
-			document.getElementById("player").pause()
-			a = 1
-		} else {
-			document.getElementById("player").play()
-			a = 2
-		}
-	});
-	today = new Date()
-	past = new Date(2022, 1, 18)
 	function calcDate(date1, date2) {
 		var diff = date1.getTime() - date2.getTime();
 		var day = 1000 * 60 * 60 * 24;

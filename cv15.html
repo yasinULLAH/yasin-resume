@@ -898,7 +898,7 @@
 <div class="profile-item"><span class="label">Territorial Matrix:</span> <span class="value">Bannu</span></div>
 <div class="profile-item">
 <span class="label">Affiliation:</span> <span class="value">Pakistani</span>
-<img alt="Pakistan Flag" id="pakistan-flag" src="pak.gif" title="Toggle National Anthem Protocol"/>
+<img alt="Pakistan Flag" id="pakistan-flag" src="pak.gif"/>
 </div>
 <div class="profile-item"><span class="label">Core Programming:</span> <span class="value">Islam</span></div>
 <div class="profile-item"><span class="label">Network Status:</span> <span class="value">Married</span></div>
@@ -1123,9 +1123,7 @@
 <p>SYSTEM ONLINE AND OPERATIONAL</p>
 </footer>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
 <div class="fixed-controls">
-<button class="control-button" id="audio-toggle" title="Toggle Anthem Protocol"><i class="fas fa-volume-up"></i></button>
 </div>
 <script>
     $(window).on('load', function() {
@@ -1223,26 +1221,6 @@
         });
 
         // Audio Player
-        const audioPlayer = document.getElementById('player');
-        const audioToggleButton = $('#audio-toggle');
-        const pakistanFlag = $('#pakistan-flag');
-        audioPlayer.volume = 0.2; // So it's not too loud
-        let audioPlaying = false;
-
-        function toggleAudio() {
-            if (audioPlaying) {
-                audioPlayer.pause();
-                audioToggleButton.html('<i class="fas fa-volume-up"></i>');
-            } else {
-                audioPlayer.play().catch(error => console.warn("Audio play prevented by browser:", error)); // Catch and log error if autoplay is blocked
-                audioToggleButton.html('<i class="fas fa-volume-mute"></i>');
-            }
-            audioPlaying = !audioPlaying;
-        }
-
-        audioToggleButton.on('click', toggleAudio);
-        pakistanFlag.on('click', toggleAudio);
-
         // Date Calculation Function (unchanged, but uses custom terms)
         function calcDate(date1, date2) {
             let years = date1.getFullYear() - date2.getFullYear();

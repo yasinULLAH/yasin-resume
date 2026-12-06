@@ -755,9 +755,7 @@
 <p>// DATASTREAM STABLE // AWAITING USER INPUT //</p>
 </footer>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
 <div class="interface-controls">
-<button class="sys-button" id="audio-toggle-stream" title="Toggle Ambient Datastream Audio"><i class="fas fa-waveform-lines"></i></button>
 </div>
 <script>
     // --- Consciousness Awakening Sequence ---
@@ -911,31 +909,6 @@
 
 
         // Audio Player
-        const audioPlayer = document.getElementById('player');
-        const audioToggleButton = $('#audio-toggle-stream');
-        const pakistanFlag = $('#pakistan-flag-stream');
-        audioPlayer.volume = 0.07; 
-        let audioPlaying = false;
-
-        function toggleAudio() {
-            if (audioPlaying) {
-                audioPlayer.pause();
-                audioToggleButton.html('<i class="fas fa-waveform-lines"></i>'); // Icon for play/sound on
-            } else {
-                audioPlayer.play().catch(error => console.warn("Audio play prevented by browser:", error));
-                audioToggleButton.html('<i class="fas fa-volume-slash"></i>'); // Icon for mute/sound off
-            }
-            audioPlaying = !audioPlaying;
-        }
-
-        audioToggleButton.on('click', toggleAudio);
-        if (pakistanFlag.length) {
-            pakistanFlag.on('click', function(){
-                toggleAudio();
-                gsap.to(this, {filter: "drop-shadow(0 0 8px var(--accent-teal-pulse))", scale:1.1, duration: 0.15, yoyo: true, repeat: 1});
-            });
-        }
-        
         // Date Calculation Function
         function calcDate(date1, date2) {
             var diff = Math.abs(date1.getTime() - date2.getTime());

@@ -14,6 +14,17 @@ BACKGROUND_COLOR = "#ffffff"
 THEME_COLOR = "#007bff"
 VERSION = "1.0.9"
 
+# Never precache heavy media / sources: a 69 MB install download starves the
+# network and made audio playback stutter. Images are cached at runtime and
+# audio is streamed directly with HTTP range requests.
+PRECACHE_SKIP_EXT = {
+    '.mp3', '.wav', '.ogg', '.m4a', '.flac', '.mp4', '.webm', '.mov',
+    '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx',
+    '.ttf', '.otf', '.woff', '.woff2', '.zip', '.rar', '.7z',
+    '.exe', '.psd', '.ai', '.sketch',
+}
+MAX_PRECACHE_FILE_BYTES = 200 * 1024
+
 def get_file_hash(path):
     hasher = hashlib.md5()
     try:
@@ -87,6 +98,13 @@ def discover_assets(project_dir, generated_icons):
                 continue
             if file.endswith(".html"):
                 html_files.append(file_path)
+            if os.path.splitext(file)[1].lower() in PRECACHE_SKIP_EXT:
+                continue
+            try:
+                if os.path.getsize(file_path) > MAX_PRECACHE_FILE_BYTES:
+                    continue
+            except OSError:
+                continue
             file_hash = get_file_hash(file_path)
             if file_hash:
                 precache_list.append({"url": relative_path, "revision": file_hash})
@@ -145,7 +163,18 @@ if (workbox) {{
       }}
     }});
 
+    workbox.precaching.cleanupOutdatedCaches();
+
     workbox.precaching.precacheAndRoute({json.dumps(precache_list, indent=4)});
+
+    /* Pages: network first, cached copy as the offline fallback. */
+    workbox.routing.registerRoute(
+        ({{request}}) => request.destination === 'document',
+        new workbox.strategies.NetworkFirst({{
+            cacheName: 'pages-cache',
+            networkTimeoutSeconds: 4,
+        }})
+    );
 
     workbox.routing.registerRoute(
         ({{request}}) => request.destination === 'style' || request.destination === 'script',
@@ -160,9 +189,13 @@ if (workbox) {{
         }})
     );
 
+    // Audio/video are intentionally not routed: Workbox cannot serve byte
+    // ranges by default, and intercepting media makes playback stutter.
+
     workbox.routing.setCatchHandler(async ({{event}}) => {{
         if (event.request.destination === 'document') {{
-            return await caches.match('offline.html') || Response.error();
+            const key = workbox.precaching.getCacheKeyForURL('offline.html');
+            return (key && await caches.match(key)) || Response.error();
         }}
         return Response.error();
     }});

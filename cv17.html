@@ -1451,16 +1451,10 @@
 <button class="quantum-btn" id="themeToggle" title="Reality Shift">
 <i class="fas fa-palette"></i>
 </button>
-<button class="quantum-btn" id="audioControl" title="Neural Audio">
-<i class="fas fa-volume-up"></i>
-</button>
 <button class="quantum-btn" id="matrixMode" title="Enter Matrix">
 <i class="fas fa-eye"></i>
 </button>
 </div>
-<audio id="neuralAudio" loop="">
-<source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq3CYb5eOQGF2fXEgO2xzZGJfNlZOZWNBKzNxZGRjUGVFZWlNY31UY0VjOGRhZmNnNjZjZG1wY2ZfWGRQYmFjRmJiZ2JURjdxZGJfXkBmZWBlNzZjZGJjNTdoZ3JjZGVTWjZjZGJhNTFgYWJjN01fZGJuZGJhZmNqeXJjZGJhNzZjZGJjNzZjZGJhNzZjZGJjNzZjZGJhNzZjZGJjNzZjZGJoNzZjZGJhNzZjZGJjNzZjZGJhNzZjZGJjNzZjZGJhNzZjZGJqNzZjZGJhNzZjZGJjNzZjZGJhNzZqeXJjZGJhNzZjZGJjNzZjZGJhNzZjZGJjNzZqeXJjZGJhNzZjZGJjNzZjZGJoNzZjZGJhNzZqeXJjZGJhNzZjZGJjNzZjZGJhNzZqeXJjZGJoNzZqeXJjZGJhNzZqeXJjZGJhNzZqeXJjZGJhNzZqeXJqNzZqeXJqNzZqeXJqNzZqeXJqNzZqeXJqNzZqeXJq" type="audio/wav"/>
-</audio>
 <script>
         const translations = {
             en: {
@@ -1807,7 +1801,6 @@
         class NeuralInterface {
             constructor() {
                 this.particles = [];
-                this.audioEnabled = false;
                 this.matrixMode = false;
                 this.themes = [
                     { name: 'CYBER_BLUE', primary: '#00FFFF', secondary: '#FF0080' },
@@ -1920,10 +1913,6 @@
                     this.switchTheme();
                 });
 
-                document.getElementById('audioControl').addEventListener('click', () => {
-                    this.toggleAudio();
-                });
-
                 document.getElementById('matrixMode').addEventListener('click', () => {
                     this.toggleMatrix();
                 });
@@ -1979,21 +1968,6 @@
                 const g = parseInt(hex.slice(3, 5), 16);
                 const b = parseInt(hex.slice(5, 7), 16);
                 return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-            }
-
-            toggleAudio() {
-                const audio = document.getElementById('neuralAudio');
-                const btn = document.getElementById('audioControl');
-                
-                if (this.audioEnabled) {
-                    audio.pause();
-                    btn.innerHTML = '<i class="fas fa-volume-mute"></i>';
-                    this.audioEnabled = false;
-                } else {
-                    audio.play();
-                    btn.innerHTML = '<i class="fas fa-volume-up"></i>';
-                    this.audioEnabled = true;
-                }
             }
 
             toggleMatrix() {

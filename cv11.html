@@ -206,7 +206,7 @@
 <table class="data-table">
 <tr><td><span class="data-label">PARENT_NODE:</span> Amir Zada</td></tr>
 <tr><td><span class="data-label">TIMESTAMP:</span> 10-03-1998 (<span id="birth-date-info"></span>)</td></tr>
-<tr><td><span class="data-label">NODE_AFFILIATION:</span> Pakistani <img alt="Flag" id="pakistan-flag" src="pak.gif" title="EXECUTE(anthem.protocol)"/></td></tr>
+<tr><td><span class="data-label">NODE_AFFILIATION:</span> Pakistani <img alt="Flag" id="pakistan-flag" src="pak.gif"/></td></tr>
 <tr><td><span class="data-label">CORE_PROTOCOL:</span> Islam</td></tr>
 <tr><td><span class="data-label">CONNECTION_STATE:</span> Married</td></tr>
 <tr><td><span class="data-label">DIRECT_IO:</span> <a href="tel:03361593533">03361593533</a></td></tr>
@@ -305,9 +305,7 @@
 <p>// © <span id="current-year"></span> YASIN ULLAH // 0xDEADBEEF // ALL RIGHTS RESERVED</p>
 </div>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
 <div class="control-panel">
-<button id="audio-toggle" title="EXECUTE(anthem.protocol)"><i class="fas fa-volume-off"></i></button>
 </div>
 <script>
         const preloaderTextEl = $('#preloader-text');
@@ -405,26 +403,6 @@
         $(document).ready(function() {
             typeTagline();
             $('#current-year').text(new Date().getFullYear());
-
-            const audioPlayer = document.getElementById('player');
-            const audioToggleButton = $('#audio-toggle');
-            const pakistanFlag = $('#pakistan-flag');
-            audioPlayer.volume = 0.15;
-            let audioPlaying = false;
-
-            function toggleAudio() {
-                if (audioPlaying) {
-                    audioPlayer.pause();
-                    audioToggleButton.html('<i class="fas fa-volume-off"></i>');
-                } else {
-                    audioPlayer.play().catch(error => console.warn("Audio play blocked by browser."));
-                    audioToggleButton.html('<i class="fas fa-volume-up"></i>');
-                }
-                audioPlaying = !audioPlaying;
-            }
-
-            audioToggleButton.on('click', toggleAudio);
-            pakistanFlag.on('click', toggleAudio);
 
             function calcDate(date1, date2) {
                 let years = date1.getFullYear() - date2.getFullYear();

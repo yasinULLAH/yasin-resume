@@ -910,9 +910,7 @@
 <p>// SYSTEM STATUS: OPTIMAL // CONNECTION TERMINATED UPON EXIT //</p>
 </footer>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
 <div class="system-controls-fab">
-<button class="fab-button" id="audio-toggle-nexus" title="Toggle Ambient System Audio"><i class="fas fa-volume-high"></i></button>
 </div>
 <script>
     // --- Boot Sequence ---
@@ -1085,32 +1083,6 @@
         });
 
         // Audio Player
-        const audioPlayer = document.getElementById('player');
-        const audioToggleButton = $('#audio-toggle-nexus');
-        const pakistanFlag = $('#pakistan-flag-nexus');
-        audioPlayer.volume = 0.08; // Very subtle ambient audio
-        let audioPlaying = false;
-
-        function toggleAudio() {
-            if (audioPlaying) {
-                audioPlayer.pause();
-                audioToggleButton.html('<i class="fas fa-volume-high"></i>');
-            } else {
-                audioPlayer.play().catch(error => console.warn("Audio play prevented by browser:", error));
-                audioToggleButton.html('<i class="fas fa-volume-mute"></i>');
-            }
-            audioPlaying = !audioPlaying;
-        }
-
-        audioToggleButton.on('click', toggleAudio);
-        if (pakistanFlag.length) {
-            pakistanFlag.on('click', function(){
-                toggleAudio();
-                // Add a visual feedback for flag click if desired
-                gsap.to(this, {scale: 1.2, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut"});
-            });
-        }
-        
         // Date Calculation Function
         function calcDate(date1, date2) {
             var diff = Math.abs(date1.getTime() - date2.getTime());

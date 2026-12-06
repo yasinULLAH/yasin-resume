@@ -680,7 +680,7 @@
 <div class="info-item"><span class="label">District:</span> <span class="value">Bannu</span></div>
 <div class="info-item">
 <span class="label">Nationality:</span> <span class="value">Pakistani</span>
-<img alt="Pakistan Flag" id="pakistan-flag-impact" src="pak.gif" title="Toggle National Anthem"/>
+<img alt="Pakistan Flag" id="pakistan-flag-impact" src="pak.gif"/>
 </div>
 <div class="info-item"><span class="label">Religion:</span> <span class="value">Islam</span></div>
 <div class="info-item"><span class="label">Marital Status:</span> <span class="value">Married</span></div>
@@ -838,10 +838,6 @@
 <p>© <span id="current-year-impact"></span> YASIN ULLAH // IMPACT PROFILE v1.0 // ALL RIGHTS RESERVED</p>
 <p>Focused on Delivering Results and Driving Success.</p>
 </footer>
-</div>
-<audio id="player-impact" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
-<div class="audio-control-button">
-<button class="control-btn" id="audio-toggle-impact" title="Toggle Ambient Audio"><i class="fas fa-volume-up"></i></button>
 </div>
 <script>
     
@@ -1002,31 +998,6 @@
             }
         });
 
-        const audioPlayerImpact = document.getElementById('player-impact');
-        const audioToggleButtonImpact = $('#audio-toggle-impact');
-        const pakistanFlagImpact = $('#pakistan-flag-impact');
-        audioPlayerImpact.volume = 0.07; 
-        let audioPlayingImpact = false;
-
-        function toggleAudioImpact() {
-            if (audioPlayingImpact) {
-                audioPlayerImpact.pause();
-                audioToggleButtonImpact.html('<i class="fas fa-volume-up"></i>');
-            } else {
-                audioPlayerImpact.play().catch(error => console.warn("Audio play prevented:", error));
-                audioToggleButtonImpact.html('<i class="fas fa-volume-mute"></i>');
-            }
-            audioPlayingImpact = !audioPlayingImpact;
-        }
-
-        audioToggleButtonImpact.on('click', toggleAudioImpact);
-        if (pakistanFlagImpact.length) {
-            pakistanFlagImpact.on('click', function(){
-                toggleAudioImpact();
-                gsap.to(this, {scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: "power1.inOut"});
-            });
-        }
-        
         function calculateAgeOrDuration(date1Str, date2) { // date1Str is birthdate or startdate
             const date1 = new Date(date1Str);
             var diff = Math.abs(date2.getTime() - date1.getTime());

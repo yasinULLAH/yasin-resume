@@ -520,7 +520,7 @@
 <div class="stat-block"><span class="label">Home Base:</span> <span class="value">Bannu</span></div>
 <div class="stat-block">
 <span class="label">Faction:</span> <span class="value">Pakistani</span>
-<img alt="Pakistan Flag" id="pakistan-flag-game" src="pak.gif" title="Activate National Anthem Buff"/>
+<img alt="Pakistan Flag" id="pakistan-flag-game" src="pak.gif"/>
 </div>
 <div class="stat-block"><span class="label">Alignment:</span> <span class="value">Islam</span></div>
 <div class="stat-block"><span class="label">Party Status:</span> <span class="value">Married</span></div>
@@ -680,9 +680,7 @@
 <p>// PRESS START TO CONTINUE? //</p>
 </footer>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
 <div class="game-controls">
-<button class="control-button-game" id="audio-toggle-game" title="Toggle BGM"><i class="fas fa-music"></i></button>
 </div>
 <script>
     $(document).ready(function() {
@@ -756,31 +754,6 @@
         });
 
         // Audio Player
-        const audioPlayer = document.getElementById('player');
-        const audioToggleButton = $('#audio-toggle-game');
-        const pakistanFlag = $('#pakistan-flag-game');
-        audioPlayer.volume = 0.1; // Lower for BGM feel
-        let audioPlaying = false;
-
-        function toggleAudio() {
-            if (audioPlaying) {
-                audioPlayer.pause();
-                audioToggleButton.html('<i class="fas fa-music"></i>');
-            } else {
-                audioPlayer.play().catch(error => console.warn("Audio play prevented by browser:", error));
-                audioToggleButton.html('<i class="fas fa-volume-mute"></i>');
-            }
-            audioPlaying = !audioPlaying;
-        }
-
-        audioToggleButton.on('click', toggleAudio);
-        if (pakistanFlag.length) {
-            pakistanFlag.on('click', function(){
-                toggleAudio();
-                $(this).effect("pulsate", { times: 2 }, 500); // jQuery UI effect
-            });
-        }
-        
         // Date Calculation Function
         function calcDate(date1, date2) {
             var diff = Math.abs(date1.getTime() - date2.getTime());

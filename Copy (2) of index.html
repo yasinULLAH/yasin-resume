@@ -691,20 +691,7 @@ audio { display: none; }
 <p><a href="#" id="udemy">Udemy.com</a> — rated 3rd top by <a href="https://www.upwork.com/blog/2014/02/10-top-sites-online-education/" target="_blank">upwork.com</a></p>
 </div>
 </div>
-<audio id="player"><source src="anthem.mp3" type="audio/mp3"/></audio>
 <script>
-var player = document.getElementById('player');
-if (player) player.volume = 0.3;
-
-var flag = document.getElementById('flag');
-var playing = false;
-if (flag) {
-  flag.addEventListener('click', function () {
-    if (playing) { player.pause(); playing = false; }
-    else { player.play(); playing = true; }
-  });
-}
-
 (function () {
   var today = new Date();
   function calcDuration(date1, date2) {

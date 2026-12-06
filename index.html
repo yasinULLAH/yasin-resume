@@ -21,11 +21,22 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Yasin Ullah — Web Developer &amp; IT Professional">
 <meta property="og:description" content="Web developer and data operations professional based in Bannu, Khyber Pakhtunkhwa. View experience, education, skills and download the CV.">
-<meta property="og:image" content="og_banner.png">
+<meta property="og:url" content="https://yasinullah.github.io/yasin-resume/">
+<meta property="og:site_name" content="Yasin Ullah">
+<meta property="og:image" content="https://yasinullah.github.io/yasin-resume/assets/img/og-banner.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yasin Ullah — web developer and IT professional">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="Yasin.ico" type="image/x-icon">
+<meta name="twitter:image" content="https://yasinullah.github.io/yasin-resume/assets/img/og-banner.jpg">
+<link rel="canonical" href="https://yasinullah.github.io/yasin-resume/">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset="assets/img/yasin-360.avif 360w, assets/img/yasin-540.avif 540w, assets/img/yasin-720.avif 720w"
+      imagesizes="(min-width: 52em) 360px, 82vw">
 <style>
 /* ==========================================================================
    1. Design tokens
@@ -99,6 +110,8 @@ body {
 }
 
 img { display: block; max-inline-size: 100%; block-size: auto; }
+/* <picture> is only a format switch; the <img> keeps its box/roles. */
+picture { display: contents; }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 
@@ -1094,28 +1107,12 @@ tbody th { font-weight: 650; }
 .back-top:hover { color: var(--accent); }
 .back-top .icon { inline-size: 0.9rem; block-size: 0.9rem; }
 
-.anthem {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
+.footer-flag {
+  display: inline-block;
   margin-block-start: 1rem;
-  padding: 0.45rem 0.8rem 0.45rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 550;
-  cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease,
-    background-color 0.18s ease;
+  line-height: 0;
 }
-.anthem:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.anthem img { border-radius: 2px; }
-.anthem .icon { inline-size: 0.9rem; block-size: 0.9rem; }
-.anthem [data-icon-pause] { display: none; }
-.anthem[aria-pressed="true"] [data-icon-play] { display: none; }
-.anthem[aria-pressed="true"] [data-icon-pause] { display: inline-block; }
+.footer-flag img { border-radius: 2px; }
 
 /* ==========================================================================
    14. Toast
@@ -1240,7 +1237,7 @@ tbody th { font-weight: 650; }
 
   .skip-link, .site-header, .hero-media, .hero-actions, .socials, .stats,
   .site-footer, .toast, .formats-wrap, .cv-card .btn, .copy-btn, .chev,
-  .anthem, .back-top, .footer-bottom, .hero::before {
+  .footer-flag, .back-top, .footer-bottom, .hero::before {
     display: none !important;
   }
 
@@ -1343,8 +1340,6 @@ tbody th { font-weight: 650; }
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.5 3.5 0 0 1 0 7M17.5 14.5a6.5 6.5 0 0 1 4 5.5"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-2 7 5-3 5 3-2-7"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M12 17v-3.6a2.4 2.4 0 0 1 4.8 0V17"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15.5 3H13a4.5 4.5 0 0 0-4.5 4.5V11H6v3.5h2.5V21H12v-6.5h2.8l.7-3.5H12V7.8c0-.8.4-1.3 1.3-1.3h2.2V3Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
@@ -1466,7 +1461,20 @@ tbody th { font-weight: 650; }
 
         <div class="hero-media">
           <div class="portrait">
-            <img src="Yasin.jpg" alt="Portrait of Yasin Ullah" width="365" height="469" fetchpriority="high" decoding="async">
+            <picture>
+              <source type="image/avif"
+                      srcset="assets/img/yasin-360.avif 360w, assets/img/yasin-540.avif 540w, assets/img/yasin-720.avif 720w"
+                      sizes="(min-width: 52em) 360px, 82vw">
+              <source type="image/webp"
+                      srcset="assets/img/yasin-360.webp 360w, assets/img/yasin-540.webp 540w, assets/img/yasin-720.webp 720w"
+                      sizes="(min-width: 52em) 360px, 82vw">
+              <img src="assets/img/yasin-720.jpg"
+                   srcset="assets/img/yasin-360.jpg 360w, assets/img/yasin-720.jpg 720w"
+                   sizes="(min-width: 52em) 360px, 82vw"
+                   alt="Portrait of Yasin Ullah"
+                   width="365" height="469"
+                   fetchpriority="high" decoding="async">
+            </picture>
             <span class="portrait-badge">
               <svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg>
               B.Sc · Bannu University
@@ -1816,7 +1824,10 @@ tbody th { font-weight: 650; }
             </div>
             <div>
               <dt>Nationality</dt>
-              <dd>Pakistani<img class="flag" src="pak.gif" alt="" width="22" height="15" loading="lazy"></dd>
+              <dd>Pakistani<picture>
+                <source type="image/webp" srcset="assets/img/pak-flag.webp">
+                <img class="flag" src="assets/img/pak-flag.png" alt="" width="24" height="17" loading="lazy" decoding="async">
+              </picture></dd>
             </div>
             <div>
               <dt>Religion</dt>
@@ -1986,12 +1997,10 @@ tbody th { font-weight: 650; }
         Web developer and IT professional based in Bannu, Khyber Pakhtunkhwa — building
         practical software and dependable data operations.
       </p>
-      <button class="anthem" id="anthemBtn" type="button" aria-pressed="false">
-        <img src="pak.gif" alt="" width="24" height="16" loading="lazy">
-        <span class="anthem-label">Play national anthem</span>
-        <svg class="icon" data-icon-play aria-hidden="true"><use href="#i-play"/></svg>
-        <svg class="icon" data-icon-pause aria-hidden="true"><use href="#i-pause"/></svg>
-      </button>
+      <picture class="footer-flag">
+        <source type="image/webp" srcset="assets/img/pak-flag.webp">
+        <img src="assets/img/pak-flag.png" alt="Flag of Pakistan" width="24" height="17" loading="lazy" decoding="async">
+      </picture>
     </div>
 
     <div>
@@ -2059,7 +2068,6 @@ tbody th { font-weight: 650; }
   </div>
 </footer>
 
-<audio id="player" src="anthem.mp3" preload="none" hidden></audio>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2154,42 +2162,6 @@ tbody th { font-weight: 650; }
         window.location.href = "mailto:" + email;
       }
     });
-  }
-
-  /* ------------------------------------------------------------------
-     National anthem
-     ------------------------------------------------------------------ */
-  var player = $("#player");
-  var anthemBtn = $("#anthemBtn");
-
-  if (player && anthemBtn) {
-    player.volume = 0.3;
-    var anthemLabel = $(".anthem-label", anthemBtn);
-
-    var syncAnthem = function () {
-      var playing = !player.paused;
-      anthemBtn.setAttribute("aria-pressed", String(playing));
-      if (anthemLabel) {
-        anthemLabel.textContent = playing ? "Pause national anthem" : "Play national anthem";
-      }
-    };
-
-    anthemBtn.addEventListener("click", function () {
-      if (player.paused) {
-        var promise = player.play();
-        if (promise && promise.catch) {
-          promise.catch(function () {
-            showToast("The audio could not be played");
-          });
-        }
-      } else {
-        player.pause();
-      }
-    });
-
-    player.addEventListener("play", syncAnthem);
-    player.addEventListener("pause", syncAnthem);
-    syncAnthem();
   }
 
   /* ------------------------------------------------------------------

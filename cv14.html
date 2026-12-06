@@ -225,8 +225,6 @@
 <div id="terminal">
 </div>
 </div>
-<audio id="player" loop=""><source src="anthem.mp3" type="audio/mp3"/></audio>
-<button id="audio-toggle" title="Toggle Anthem Protocol"><i class="fas fa-volume-off"></i></button>
 <script>
         $(document).ready(function() {
             // --- Matrix Rain Canvas ---
@@ -294,7 +292,7 @@
                   content: `<table class="data-table">
                                 <tr><td><strong>PARENT_NODE:</strong> Amir Zada</td></tr>
                                 <tr><td><strong>TIMESTAMP:</strong> 10-03-1998 (<span id="birth-date-info"></span>)</td></tr>
-                                <tr><td><strong>NODE_AFFILIATION:</strong> Pakistani <img id="pakistan-flag" src="pak.gif" alt="Flag" title="EXECUTE(anthem.protocol)" style="border: 1px solid var(--border-color);"></td></tr>
+                                <tr><td><strong>NODE_AFFILIATION:</strong> Pakistani <img id="pakistan-flag" src="pak.gif" alt="Flag" style="border: 1px solid var(--border-color);"></td></tr>
                                 <tr><td><strong>CORE_PROTOCOL:</strong> Islam</td></tr>
                                 <tr><td><strong>CONNECTION_STATE:</strong> Married</td></tr>
                                 <tr><td><strong>DIRECT_IO:</strong> <a href="tel:03361593533">03361593533</a></td></tr>
@@ -378,15 +376,6 @@
             }
             
             // --- Audio Toggle ---
-            const audioPlayer = document.getElementById('player'); let audioPlaying = false;
-            function toggleAudio() {
-                if (audioPlaying) { audioPlayer.pause(); $('#audio-toggle').html('<i class="fas fa-volume-off"></i>'); }
-                else { audioPlayer.play().catch(e => {}); $('#audio-toggle').html('<i class="fas fa-volume-up"></i>'); }
-                audioPlaying = !audioPlaying;
-            }
-            $('#audio-toggle').on('click', toggleAudio);
-            $(document).on('click', '#pakistan-flag', toggleAudio);
-            
             // --- Date Calculations ---
             function calcDate(d1, d2) {
                 let years = d1.getFullYear() - d2.getFullYear(); let months = d1.getMonth() - d2.getMonth();
