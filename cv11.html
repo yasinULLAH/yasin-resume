@@ -177,7 +177,9 @@
         }
         #audio-toggle:hover { background-color: var(--text-color); color: var(--bg-color); text-shadow: none; }
     </style>
-<link href="manifest.json" rel="manifest"/></head>
+<link href="manifest.json" rel="manifest"/><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#007bff">
+</head>
 <body>
 <div id="preloader">
 <span id="preloader-text"></span><span class="cursor">█</span>
@@ -426,5 +428,5 @@
             $('#birth-date-info').text(`${calcDate(today, birthDate)} operational`);
         });
     </script>
-<script src="./pwa-register.js" type="module"></script></body>
+<script src="./pwa-register.js" defer></script></body>
 </html>

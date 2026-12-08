@@ -372,7 +372,9 @@ canvas#fxbg {
     position: absolute;
 }
 </style>
-<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#007bff">
+</head>
 <body>
 <button id="theme-toggle" title="Toggle dark/light mode">
 <svg fill="none" id="sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke="#012c35" stroke-width="2"></circle><g stroke="#012c35" stroke-width="2"><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line></g></svg>
@@ -592,5 +594,5 @@ for(let i=0;i<socs.length;i++){
   });
 }
 </script>
-<script src="./pwa-register.js" type="module"></script></body>
+<script src="./pwa-register.js" defer></script></body>
 </html>

@@ -439,6 +439,8 @@ audio { display: none; }
   .cv-links, .attribution { display: none; }
 }
 </style>
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#007bff">
 </head>
 <body>
 <header class="header">
@@ -712,5 +714,5 @@ audio { display: none; }
   if (birtEl) birtEl.textContent = calcDuration(today, new Date(1998, 3, 10));
 })();
 </script>
-<script src="./pwa-register.js" type="module"></script></body>
+<script src="./pwa-register.js" defer></script></body>
 </html>
