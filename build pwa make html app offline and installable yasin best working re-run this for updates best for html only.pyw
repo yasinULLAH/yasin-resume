@@ -239,6 +239,7 @@ fetch('./version.json?t=' + new Date().getTime())
     print("✅ Created: pwa-register.js")
 
 def update_html_files(html_files):
+
     print("\n--- 5B. Updating HTML Files ---")
     import time
     version_data = {"version": int(time.time())}
@@ -248,37 +249,54 @@ def update_html_files(html_files):
     manifest_link_str = '<link rel="manifest" href="manifest.json">'
     favicon_link_str = '<link rel="icon" type="image/x-icon" href="favicon.ico">'
     sw_script_tag = '<script type="module" src="./pwa-register.js"></script>'
+
+    _pwa_src_re = re.compile(r'<script\b[^>]*\bsrc\s*=\s*(["\'])[^"\']*pwa-register[^"\']*\1[^>]*>\s*</script\s*>', re.IGNORECASE)
+    _pwa_inline_re = re.compile(r'<script\b(?![^>]*\bsrc\s*=)[^>]*>(?:(?!</script>).)*?(?:workbox-window|navigator\.serviceWorker|wb\.register|messageSW)(?:(?!</script>).)*?</script\s*>', re.IGNORECASE | re.DOTALL)
+
+    _register_file = os.path.join(PROJECT_DIR, 'pwa-register.js')
+    _register_alt = os.path.join(PROJECT_DIR, 'assets', 'js', 'pwa-register.js')
+    if not os.path.exists(_register_file) and os.path.exists(_register_alt):
+        _register_file = _register_alt
+
     for html_path in html_files:
         try:
-            with open(html_path, 'r+', encoding='utf-8', errors='ignore') as f:
+            with open(html_path, 'r', encoding='utf-8', errors='ignore') as f:
                 content = f.read()
-                soup = BeautifulSoup(content, 'html.parser')
 
-                # Remove any old inline workbox/sw registration scripts
-                for s in soup.find_all("script"):
-                    if "workbox-window" in s.text or "navigator.serviceWorker" in s.text:
-                        s.decompose()
-                # Also remove any old pwa-register.js script tags to avoid duplicates
-                for s in soup.find_all("script", src=True):
-                    if "pwa-register" in (s.get("src") or ""):
-                        s.decompose()
+            _rel = os.path.relpath(_register_file, os.path.dirname(os.path.abspath(html_path))).replace('\\', '/')
+            if not _rel.startswith('.'):
+                _rel = './' + _rel
 
-                # Add external script reference before </body>
-                soup.body.append(BeautifulSoup(sw_script_tag, 'html.parser'))
+            # drop any old inline service-worker registration
+            updated = _pwa_inline_re.sub('', content)
 
-                if not soup.head.find('link', {'rel': 'manifest'}):
-                    soup.head.append(BeautifulSoup(manifest_link_str, 'html.parser'))
-                if not soup.head.find('link', {'rel': 'icon'}):
-                    soup.head.append(BeautifulSoup(favicon_link_str, 'html.parser'))
-
-                f.seek(0)
-                f.write(str(soup))
-                f.truncate()
-                print(f"   - Injected script references & links into {os.path.basename(html_path)}")
+            _kept = [False]
+            def _set_src(m):
+                if _kept[0]:
+                    return ''
+                _kept[0] = True
+                return re.sub(r'src\s*=\s*(["\'])[^"\']*\1', 'src="%s"' % _rel, m.group(0), count=1)
+            if _pwa_src_re.search(updated):
+                updated = _pwa_src_re.sub(_set_src, updated)
+            else:
+                _tag = sw_script_tag
+                _tag = re.sub(r'src\s*=\s*(["\'])[^"\']*\1', 'src="%s"' % _rel, _tag, count=1)
+                if re.search(r'</body>', updated, re.IGNORECASE):
+                    updated = re.sub(r'</body>', lambda m: _tag + m.group(0), updated, count=1, flags=re.IGNORECASE)
+                else:
+                    updated = updated + _tag
+            if manifest_link_str and not re.search(r'rel=["\']manifest["\']', updated, re.IGNORECASE) and re.search(r'</head>', updated, re.IGNORECASE):
+                updated = re.sub(r'</head>', lambda m: manifest_link_str + m.group(0), updated, count=1, flags=re.IGNORECASE)
+            if favicon_link_str and not re.search(r'rel=["\']icon["\']', updated, re.IGNORECASE) and re.search(r'</head>', updated, re.IGNORECASE):
+                updated = re.sub(r'</head>', lambda m: favicon_link_str + m.group(0), updated, count=1, flags=re.IGNORECASE)
+            if updated != content:
+                with open(html_path, 'w', encoding='utf-8') as f:
+                    f.write(updated)
+                print('   - Updated ' + os.path.basename(html_path))
         except Exception as e:
-            print(f"   ❌ Could not update {os.path.basename(html_path)}: {e}")
-    print("✅ HTML files updated.")
+            print('   ? Could not update ' + os.path.basename(html_path) + ': ' + str(e))
 
+    print('? HTML files updated.')
 if __name__ == "__main__":
     print(f"🚀 Starting PWA Build Script [v{VERSION}]...")
     offline_page_path = os.path.join(PROJECT_DIR, 'offline.html')
