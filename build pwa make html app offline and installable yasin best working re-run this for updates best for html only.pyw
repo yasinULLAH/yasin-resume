@@ -39,7 +39,7 @@ import sys
 import time
 import traceback
 
-VERSION = "3.0.0"
+VERSION = "3.0.1"
 
 SOURCE_LOGO_PATH = r"C:\Users\Yasin\Downloads\Yasin Soft\logo.png"
 # A wrapper (for example scripts/build-pwa.py) can point the build at the
@@ -103,22 +103,117 @@ REGISTER_SRC_RE = re.compile(
 # app into an empty page. Only small, purpose-built registration snippets are
 # removed, anything bigger is left alone.
 INLINE_SW_MAX_CHARS = 4000
-INLINE_SW_BLOCK_RE = re.compile(
-    r'<script\b(?![^>]*\bsrc\s*=)[^>]*>(?:(?!</script>).)*?</script\s*>',
-    re.IGNORECASE | re.DOTALL)
 INLINE_SW_MARKER_RE = re.compile(
     r'workbox-window|navigator\s*\.\s*serviceWorker|wb\.register|messageSW',
     re.IGNORECASE)
 
+_RAW_TEXT_TAGS = ("script", "style", "textarea", "title")
+_TAG_NAME_RE = re.compile(r"<([a-zA-Z][a-zA-Z0-9:_-]*)")
+
+
+def _find_open_tag_end(text, start):
+    """Index just after an opening tag's '>', ignoring '>' inside attributes."""
+    quote = None
+    i = start
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == quote:
+                quote = None
+        elif ch in "\"'":
+            quote = ch
+        elif ch == ">":
+            return i + 1
+        i += 1
+    return len(text)
+
+
+def _raw_regions(html):
+    """List real raw-text elements and comments the way a browser sees them.
+
+    Markup that only exists inside a JavaScript string or a comment (for
+    example a printable report template) is NOT a real <script>/<head>/<body>,
+    so it must never be used as an injection point.
+    """
+    lower = html.lower()
+    regions = []
+    i = 0
+    n = len(html)
+    while i < n:
+        if lower.startswith("<!--", i):
+            end = lower.find("-->", i + 4)
+            end = n if end == -1 else end + 3
+            regions.append({
+                "tag": "comment", "start": i, "open_end": i,
+                "content_start": i, "content_end": end,
+                "close_start": end, "close_end": end, "closed": True,
+            })
+            i = end
+            continue
+        match = _TAG_NAME_RE.match(html, i)
+        if not match:
+            i += 1
+            continue
+        tag = match.group(1).lower()
+        open_end = _find_open_tag_end(html, match.start())
+        if tag in _RAW_TEXT_TAGS:
+            close = re.search(r"</%s\s*>" % tag, lower[open_end:])
+            if close:
+                close_start = open_end + close.start()
+                close_end = open_end + close.end()
+            else:
+                close_start = close_end = n
+            regions.append({
+                "tag": tag, "start": match.start(), "open_end": open_end,
+                "content_start": open_end, "content_end": close_start,
+                "close_start": close_start, "close_end": close_end,
+                "closed": bool(close),
+            })
+            if not close:
+                break
+            i = close_end
+            continue
+        i = open_end
+    return regions
+
+
+def _mask_raw_text(html):
+    """Blank out script/style/textarea/title/comment content, keeping offsets."""
+    chars = list(html)
+    for region in _raw_regions(html):
+        start = region["start"] if region["tag"] == "comment" else region["content_start"]
+        for j in range(start, region["content_end"]):
+            if chars[j] not in "\r\n":
+                chars[j] = " "
+    return "".join(chars)
+
 
 def strip_inline_sw_registration(html):
     """Remove only small inline service-worker registration snippets."""
-    def _replace(match):
-        block = match.group(0)
+    for region in reversed(_raw_regions(html)):
+        if region["tag"] != "script" or not region["closed"]:
+            continue
+        opening = html[region["start"]:region["open_end"]]
+        if re.search(r'\bsrc\s*=', opening, re.IGNORECASE):
+            continue
+        block = html[region["start"]:region["close_end"]]
         if len(block) > INLINE_SW_MAX_CHARS:
-            return block
-        return "" if INLINE_SW_MARKER_RE.search(block) else block
-    return INLINE_SW_BLOCK_RE.sub(_replace, html)
+            continue
+        if INLINE_SW_MARKER_RE.search(block):
+            html = html[:region["start"]] + html[region["close_end"]:]
+    return html
+
+
+REGISTER_TAG_CLEAN_RE = re.compile(
+    r'[ \t]*<script\b[^>]*\bsrc\s*=\s*(["\'])[^"\']*pwa-register[^"\']*\1[^>]*>'
+    r'\s*</script\s*>[ \t]*\r?\n?', re.IGNORECASE)
+
+
+def strip_all_register_tags(html):
+    """Remove every builder-injected registration tag, including old copies
+    that ended up inside a JS template string."""
+    return REGISTER_TAG_CLEAN_RE.sub("", html)
+
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -820,15 +915,18 @@ def read_text_file(path):
 
 
 def _insert_in_head(html, tag):
-    if re.search(r"</head\s*>", html, re.IGNORECASE):
-        return re.sub(r"</head\s*>", lambda m: tag + m.group(0), html,
-                      count=1, flags=re.IGNORECASE)
-    match = re.search(r"<head\b[^>]*>", html, re.IGNORECASE)
+    masked = _mask_raw_text(html)
+    match = re.search(r"</head\s*>", masked, re.IGNORECASE)
     if match:
-        return html[:match.end()] + tag + html[match.end():]
-    match = re.search(r"<html\b[^>]*>", html, re.IGNORECASE)
+        return html[:match.start()] + tag + html[match.start():]
+    match = re.search(r"<head\b[^>]*>", masked, re.IGNORECASE)
     if match:
-        return html[:match.end()] + tag + html[match.end():]
+        end = _find_open_tag_end(html, match.start())
+        return html[:end] + tag + html[end:]
+    match = re.search(r"<html\b[^>]*>", masked, re.IGNORECASE)
+    if match:
+        end = _find_open_tag_end(html, match.start())
+        return html[:end] + tag + html[end:]
     return tag + html
 
 
@@ -848,47 +946,44 @@ def update_html_files(out_dir, html_files, version):
                 continue
             updated = content
 
-            # Drop old inline service-worker code and old register tags.
+            # Remove every previously injected registration tag first. Old
+            # builds could place one inside a JS template string, where its
+            # literal </script> closes the real script element and makes the
+            # browser print the rest of the app's code as page text.
+            updated = strip_all_register_tags(updated)
+
+            # Drop small inline service-worker registration snippets.
             updated = strip_inline_sw_registration(updated)
 
+            masked = _mask_raw_text(updated)
+            head_tags = []
+            if not MANIFEST_LINK_RE.search(masked):
+                head_tags.append('<link rel="manifest" href="%s">\n'
+                                 % _rel_url(manifest_path, html_path))
+            if os.path.exists(favicon_path) and not ICON_LINK_RE.search(masked):
+                head_tags.append('<link rel="icon" type="image/x-icon" href="%s">\n'
+                                 % _rel_url(favicon_path, html_path))
+            if os.path.exists(apple_path) and not APPLE_LINK_RE.search(masked):
+                head_tags.append('<link rel="apple-touch-icon" href="%s">\n'
+                                 % _rel_url(apple_path, html_path))
+            if not THEME_META_RE.search(masked):
+                head_tags.append('<meta name="theme-color" content="%s">\n'
+                                 % THEME_COLOR)
+            if head_tags:
+                updated = _insert_in_head(updated, "".join(head_tags))
+
+            # Add exactly one registration tag before the REAL </body>. A
+            # </body> that only exists inside a JS template is ignored.
             register_tag = '<script src="%s" defer></script>' % _rel_url(
                 register_path, html_path)
-            if REGISTER_SRC_RE.search(updated):
-                # Keep only the first registration tag and fix its src.
-                first = [True]
-
-                def _replace_register(match):
-                    if first[0]:
-                        first[0] = False
-                        return register_tag
-                    return ""
-
-                updated = REGISTER_SRC_RE.sub(_replace_register, updated)
+            masked = _mask_raw_text(updated)
+            body_end = re.search(r"</body\s*>", masked, re.IGNORECASE)
+            if body_end:
+                updated = (updated[:body_end.start()] + register_tag + "\n"
+                           + updated[body_end.start():])
             else:
-                tag = register_tag + "\n"
-                if re.search(r"</body\s*>", updated, re.IGNORECASE):
-                    updated = re.sub(r"</body\s*>", lambda m: tag + m.group(0),
-                                     updated, count=1, flags=re.IGNORECASE)
-                else:
-                    updated += ("\n" if updated and not updated.endswith("\n") else "") + tag
-
-            if not MANIFEST_LINK_RE.search(updated):
-                updated = _insert_in_head(
-                    updated,
-                    '<link rel="manifest" href="%s">\n' % _rel_url(manifest_path, html_path))
-            if os.path.exists(favicon_path) and not ICON_LINK_RE.search(updated):
-                updated = _insert_in_head(
-                    updated,
-                    '<link rel="icon" type="image/x-icon" href="%s">\n'
-                    % _rel_url(favicon_path, html_path))
-            if os.path.exists(apple_path) and not APPLE_LINK_RE.search(updated):
-                updated = _insert_in_head(
-                    updated,
-                    '<link rel="apple-touch-icon" href="%s">\n'
-                    % _rel_url(apple_path, html_path))
-            if not THEME_META_RE.search(updated):
-                updated = _insert_in_head(
-                    updated, '<meta name="theme-color" content="%s">\n' % THEME_COLOR)
+                updated += ("" if not updated or updated.endswith("\n") else "\n")
+                updated += register_tag + "\n"
 
             if updated != content:
                 with open(html_path, "w", encoding=encoding, newline="") as handle:
